@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dave Fernandez | Arizona Real Estate</title>
-  <meta name="claude:search" content="Arizona real estate website for an agent, with a property search that filters homes, land and commercial listings by zip code, nearby schools, budget, style, year built, zoning, cap rate and ownership. Results show as cards and on a map, with a detail panel for each property. Desert dusk illustration, deep slate and sunset orange.">
+  <meta name="claude:search" content="Arizona real estate website for an agent, with a property search that filters homes, land and commercial listings by zip code, nearby schools, budget, style, year built, zoning, cap rate and ownership. Results show as cards and on a map, with a detail panel for each property. Clean white layout with red accents and a desert mountain illustration.">
   <meta name="description" content="Search Arizona homes, land and commercial property by zip code, nearby schools, budget, style, year built and more. Buy, sell or manage a rental with Dave Fernandez.">
   <link rel="canonical" href="https://davefernandez.net/">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,14 +62,14 @@
     <section class="hero">
       <svg class="scene" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10242e"/><stop offset=".55" stop-color="#7a3b3f"/><stop offset=".85" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffb46b"/></linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fff3f3"/><stop offset="1" stop-color="#fbdcdc"/></linearGradient>
         </defs>
         <rect width="1440" height="560" fill="url(#sky)"/>
-        <circle cx="1040" cy="390" r="120" fill="#ffd08a" opacity=".9"/>
-        <path d="M0 400 140 330 260 372 390 300 520 352 610 318 700 360 820 300 905 250 990 300 1080 332 1180 290 1300 340 1440 310V560H0Z" fill="#9c4a3c"/>
-        <path d="M0 450 120 420 230 440 330 395 410 400 470 360 560 335 640 382 700 372 760 410 880 420 1010 380 1120 410 1260 390 1440 430V560H0Z" fill="#5d2d33"/>
-        <path d="M0 500 200 480 420 496 640 470 900 490 1140 470 1440 492V560H0Z" fill="#10242e"/>
-        <g fill="#10242e">
+        <circle cx="1040" cy="390" r="120" fill="#d92228" opacity=".88"/>
+        <path d="M0 400 140 330 260 372 390 300 520 352 610 318 700 360 820 300 905 250 990 300 1080 332 1180 290 1300 340 1440 310V560H0Z" fill="#d6d6d6"/>
+        <path d="M0 450 120 420 230 440 330 395 410 400 470 360 560 335 640 382 700 372 760 410 880 420 1010 380 1120 410 1260 390 1440 430V560H0Z" fill="#9e9e9e"/>
+        <path d="M0 500 200 480 420 496 640 470 900 490 1140 470 1440 492V560H0Z" fill="#2b2b2b"/>
+        <g fill="#2b2b2b">
           <path d="M228 500V380q0-12 11-12t11 12v120zM228 430h-20q-8 0-8-8v-30q0-8 7-8t7 8v20h14zM250 418h18v-24q0-8 7-8t7 8v32q0 8-8 8h-24z"/>
           <path d="M1250 500V400q0-10 9-10t9 10v100zM1250 444h-16q-7 0-7-7v-24q0-7 6-7t6 7v16h11zM1268 432h14v-20q0-7 6-7t6 7v27q0 7-7 7h-19z"/>
           <path d="M1330 500v-56q0-7 6-7t6 7v56z"/>
@@ -194,7 +194,7 @@
   <dialog id="detail" aria-labelledby="d-title"><div id="d-body"></div></dialog>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script type="module" src="assets/js/app.js?v=3"></script>
+  <script type="module" src="assets/js/app.js?v=4"></script>
   <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#contact-form input,#contact-form textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

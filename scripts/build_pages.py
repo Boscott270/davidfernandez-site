@@ -51,7 +51,7 @@ def page(i):
 <meta property="og:title" content="{e(name)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
 <meta name="geo.region" content="US-AZ"><meta name="geo.placename" content="{e(i['city'])}"><meta name="geo.position" content="{i['lat']};{i['lng']}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=3">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
 <script type="application/ld+json">{json.dumps(sch)}</script>
 <script type="application/ld+json">{json.dumps(crumbs)}</script>
 <script type="application/ld+json">{json.dumps(faq)}</script>

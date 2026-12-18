@@ -129,13 +129,13 @@ const results = () => {
 
 // ---------- rendering ----------
 const specs = i => [i.beds ? `${i.beds} bd` : '', i.baths ? `${i.baths} ba` : '', i.sqft ? `${num(i.sqft)} sq ft` : '', i.type === 'Land' && i.lot_sqft ? `${(i.lot_sqft / 43560).toFixed(2)} acres` : ''].filter(Boolean).join(' · ');
-const TYPE_TINT = { 'Single Family': '#ff7a3d', Townhouse: '#c8553d', Condo: '#7a3b3f', 'Multi-Family': '#3d7ea6', Land: '#b98b4e', Manufactured: '#8a6d5a', Commercial: '#10242e' };
+const TYPE_TINT = { 'Single Family': '#d92228', Townhouse: '#b81d22', Condo: '#8f1a1e', 'Multi-Family': '#5c5c5c', Land: '#9e9e9e', Manufactured: '#7a7a7a', Commercial: '#2b2b2b' };
 const glyph = t => t === 'Land' ? '<path d="M4 40 18 22l8 10 6-6 12 14z"/>' : t === 'Commercial' ? '<path d="M8 40V12h20v28M28 40V22h14v18M12 18h4M20 18h4M12 26h4M20 26h4M12 34h4M20 34h4"/>' : '<path d="M6 22 24 8l18 14M10 20v20h28V20M20 40V28h8v12"/>';
 
 function card(i) {
   const best = Math.max(0, ...(i.schools || []).map(s => s.rating));
   return `<article class="card" data-id="${esc(i.id)}">
-    <button type="button" class="thumb" style="--tint:${TYPE_TINT[i.type] || '#ff7a3d'}" data-open="${esc(i.id)}" aria-label="View ${esc(i.address)}">
+    <button type="button" class="thumb" style="--tint:${TYPE_TINT[i.type] || '#d92228'}" data-open="${esc(i.id)}" aria-label="View ${esc(i.address)}">
       <svg viewBox="0 0 48 48" aria-hidden="true">${glyph(i.type)}</svg>
       <span class="status s-${esc(i.status.toLowerCase().replace(/\W+/g, '-'))}">${esc(i.status)}</span>
       ${i.new_construction ? '<span class="new">New build</span>' : ''}
