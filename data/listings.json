@@ -81,6 +81,7 @@
     "tax_lien": false,
     "years_owned": 1
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -154,6 +155,7 @@
     "tax_lien": false,
     "years_owned": 30
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -227,6 +229,7 @@
     "tax_lien": false,
     "years_owned": 12
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -299,6 +302,7 @@
     "tax_lien": false,
     "years_owned": 8
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -371,6 +375,7 @@
     "tax_lien": false,
     "years_owned": 5
    },
+   "listing_office": null,
    "photos": [],
    "source": "sample"
   },
@@ -454,6 +459,7 @@
     "tax_lien": false,
     "years_owned": 16
    },
+   "listing_office": null,
    "photos": [],
    "source": "sample"
   },
@@ -535,6 +541,7 @@
     "tax_lien": false,
     "years_owned": 2
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -618,6 +625,7 @@
     "tax_lien": false,
     "years_owned": 17
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -699,6 +707,7 @@
     "tax_lien": false,
     "years_owned": 26
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -773,12 +782,13 @@
     "tax_lien": false,
     "years_owned": 12
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-011",
-   "status": "Coming Soon",
+   "status": "Active",
    "mls_number": "S6801507",
    "address": "7875 W Indian School Trl",
    "city": "Phoenix",
@@ -843,12 +853,13 @@
     "tax_lien": false,
     "years_owned": 7
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-012",
-   "status": "Coming Soon",
+   "status": "Pending",
    "mls_number": "S6801644",
    "address": "33087 E Lone Mountain Ln",
    "city": "Phoenix",
@@ -924,6 +935,7 @@
     "tax_lien": false,
     "years_owned": 23
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -996,12 +1008,13 @@
     "tax_lien": false,
     "years_owned": 10
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-014",
-   "status": "Under Contract",
+   "status": "Pending",
    "mls_number": "S6801918",
    "address": "18050 W Shea Ln",
    "city": "Cave Creek",
@@ -1068,6 +1081,7 @@
     "tax_lien": false,
     "years_owned": 10
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -1140,6 +1154,7 @@
     "tax_lien": false,
     "years_owned": 28
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -1210,6 +1225,7 @@
     "tax_lien": false,
     "years_owned": 7
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -1282,12 +1298,13 @@
     "tax_lien": false,
     "years_owned": 29
    },
+   "listing_office": null,
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-018",
-   "status": "Under Contract",
+   "status": "Pending",
    "mls_number": "S6802466",
    "address": "6751 N McDowell Dr",
    "city": "Gilbert",
@@ -1356,6 +1373,7 @@
     "tax_lien": false,
     "years_owned": 28
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -1429,12 +1447,13 @@
     "tax_lien": false,
     "years_owned": 3
    },
+   "listing_office": null,
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-020",
-   "status": "Under Contract",
+   "status": "Pending",
    "mls_number": "S6802740",
    "address": "14054 W Shea Dr",
    "city": "Gilbert",
@@ -1509,12 +1528,13 @@
     "tax_lien": false,
     "years_owned": 26
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-021",
-   "status": "Under Contract",
+   "status": "Pending",
    "mls_number": "S6802877",
    "address": "14332 N Happy Valley Way",
    "city": "Chandler",
@@ -1582,6 +1602,7 @@
     "tax_lien": false,
     "years_owned": 9
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -1652,6 +1673,7 @@
     "tax_lien": false,
     "years_owned": 26
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -1732,6 +1754,7 @@
     "tax_lien": true,
     "years_owned": 19
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -1815,6 +1838,7 @@
     "tax_lien": false,
     "years_owned": 10
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -1887,12 +1911,13 @@
     "tax_lien": false,
     "years_owned": 20
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-026",
-   "status": "Under Contract",
+   "status": "Pending",
    "mls_number": "S6803562",
    "address": "27342 E Camelback Rd",
    "city": "Mesa",
@@ -1959,12 +1984,13 @@
     "tax_lien": false,
     "years_owned": 30
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-027",
-   "status": "Coming Soon",
+   "status": "Active",
    "mls_number": "S6803699",
    "address": "9078 E Jomax Ave",
    "city": "Peoria",
@@ -2032,6 +2058,7 @@
     "tax_lien": false,
     "years_owned": 5
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -2113,6 +2140,7 @@
     "tax_lien": false,
     "years_owned": 27
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -2183,6 +2211,7 @@
     "tax_lien": true,
     "years_owned": 15
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -2253,6 +2282,7 @@
     "tax_lien": false,
     "years_owned": 14
    },
+   "listing_office": null,
    "photos": [],
    "source": "sample"
   },
@@ -2324,6 +2354,7 @@
     "tax_lien": false,
     "years_owned": 9
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -2394,12 +2425,13 @@
     "tax_lien": false,
     "years_owned": 15
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-033",
-   "status": "Coming Soon",
+   "status": "Pending",
    "mls_number": "S6804521",
    "address": "24076 E Ocotillo Dr",
    "city": "Phoenix",
@@ -2467,6 +2499,7 @@
     "tax_lien": false,
     "years_owned": 11
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -2538,6 +2571,7 @@
     "tax_lien": false,
     "years_owned": 24
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -2611,6 +2645,7 @@
     "tax_lien": true,
     "years_owned": 1
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -2683,6 +2718,7 @@
     "tax_lien": false,
     "years_owned": 12
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -2756,12 +2792,13 @@
     "tax_lien": false,
     "years_owned": 18
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-038",
-   "status": "Coming Soon",
+   "status": "Active",
    "mls_number": "S6805206",
    "address": "8973 N Cactus Rd",
    "city": "Goodyear",
@@ -2829,6 +2866,7 @@
     "tax_lien": false,
     "years_owned": 8
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -2901,12 +2939,13 @@
     "tax_lien": false,
     "years_owned": 21
    },
+   "listing_office": null,
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-040",
-   "status": "Under Contract",
+   "status": "Pending",
    "mls_number": "S6805480",
    "address": "16337 E Granite Reef Rd",
    "city": "Sedona",
@@ -2975,6 +3014,7 @@
     "tax_lien": false,
     "years_owned": 6
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -3046,6 +3086,7 @@
     "tax_lien": false,
     "years_owned": 14
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -3118,6 +3159,7 @@
     "tax_lien": false,
     "years_owned": 25
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
@@ -3188,12 +3230,13 @@
     "tax_lien": false,
     "years_owned": 10
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   },
   {
    "id": "az-044",
-   "status": "Coming Soon",
+   "status": "Active",
    "mls_number": "S6806028",
    "address": "29974 E Lone Mountain Dr",
    "city": "Tucson",
@@ -3261,6 +3304,7 @@
     "tax_lien": false,
     "years_owned": 2
    },
+   "listing_office": "Sample Listing Brokerage",
    "photos": [],
    "source": "sample"
   }

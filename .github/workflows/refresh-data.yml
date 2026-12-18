@@ -1,10 +1,10 @@
 name: Refresh listing data
-# Pulls ARMLS / ATTOM / Regrid into data/listings.json once a day, then commits it (which redeploys the site).
+# Pulls ARMLS / ATTOM / Regrid into data/listings.json twice a day, then commits it (which redeploys the site).
 # Needs repository secrets: ARMLS_RESO_BASE_URL, ARMLS_RESO_TOKEN, ATTOM_API_KEY, REGRID_API_TOKEN.
 # Skips itself until ARMLS secrets exist, so the sample data stays in place.
 on:
   schedule:
-    - cron: "0 12 * * *"   # 5 AM Arizona time
+    - cron: "0 12,23 * * *"   # 5 AM and 4 PM Arizona time; ARMLS requires refresh at least every 12 hours
   workflow_dispatch:
     inputs:
       limit: { description: "Max listings to pull", default: "200" }

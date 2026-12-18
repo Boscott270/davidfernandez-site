@@ -144,6 +144,7 @@ function card(i) {
       <h3><a href="listings/${esc(i.id)}.html" data-open="${esc(i.id)}">${esc(i.address)}</a></h3>
       <p class="meta">${esc(i.city)}, AZ ${esc(i.zip)}</p>
       <p class="specs">${esc(specs(i))}</p>
+      ${i.listing_office ? `<p class="courtesy">Courtesy of ${esc(i.listing_office)}</p>` : ''}
       <p class="tags">${[i.style, i.type, i.year_built && 'Built ' + i.year_built, i.hoa_monthly ? 'HOA ' + money(i.hoa_monthly) + '/mo' : (i.type !== 'Land' && i.type !== 'Commercial' ? 'No HOA' : ''), best ? 'Schools to ' + best + '/10' : '', i.commercial ? 'Cap ' + i.commercial.cap_rate + '%' : ''].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</p>
     </div>
   </article>`;
@@ -210,6 +211,7 @@ function openDetail(id) {
     <div class="d-head"><div><p class="price big">${money(i.price)}</p><h2 id="d-title">${esc(i.address)}</h2><p class="meta">${esc(i.city)}, AZ ${esc(i.zip)} · ${esc(i.county)} County · ${esc(i.status)}${i.mls_number ? ' · MLS ' + esc(i.mls_number) : ''}</p></div>
       <button type="button" class="close" data-close aria-label="Close">×</button></div>
     <p class="specs big">${esc(specs(i))}</p>
+    <p class="courtesy">${i.listing_office ? 'Listing courtesy of ' + esc(i.listing_office) + ' · Source: ARMLS' : 'Public-record property data. Not an MLS listing.'}</p>
     <p>${esc(i.remarks)}</p>
     <p class="tags">${i.features.map(t => `<span>${esc(t)}</span>`).join('')}</p>
     <h3>Home</h3><dl class="facts">${row('Type', i.type)}${row('Style', i.style)}${row('Year built', i.year_built)}${row('New construction', i.new_construction ? 'Yes' : 'No')}${row('Stories', i.stories)}${row('Garage', i.garage_spaces ? i.garage_spaces + ' spaces' : '')}${row('Days on market', i.days_on_market)}</dl>
@@ -219,6 +221,7 @@ function openDetail(id) {
     <p class="small">District: ${esc(i.school_district)}</p>
     ${c ? `<h3>Investment</h3><dl class="facts">${row('Cap rate', c.cap_rate + '%')}${row('NOI', money(c.noi) + ' / year')}${row('Clear height', c.clear_height_ft ? c.clear_height_ft + ' ft' : '')}${row('Rail access', c.rail_access ? 'Yes' : 'No')}${row('Utilities', (c.utilities || []).join(', '))}</dl>` : ''}
     <h3>Ownership and tax</h3><dl class="facts">${row('Owner type', o.owner_type)}${row('Owner occupied', o.owner_occupied ? 'Yes' : 'No')}${row('Estimated equity', o.equity_pct != null ? o.equity_pct + '%' : '')}${row('Mortgage balance', o.mortgage_balance ? money(o.mortgage_balance) : 'None recorded')}${row('Tax lien', o.tax_lien ? 'Yes' : 'No')}${row('Years owned', o.years_owned)}</dl>
+    <p class="small">Listing information source: ARMLS. All information should be verified by the recipient and none is guaranteed as accurate by ARMLS.</p>
     <div class="d-actions"><a class="btn" href="contact.html?about=${encodeURIComponent(i.id)}">Ask about this property</a>
       <a class="btn ghost-btn" href="listings/${esc(i.id)}.html">Full listing page</a>
       <a class="link" href="https://www.google.com/maps/search/?api=1&query=${i.lat},${i.lng}" target="_blank" rel="noopener">Open in Google Maps</a></div>`;

@@ -197,3 +197,12 @@ a.thumb{text-decoration:none}
 .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr)}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr 1fr}}
 .band{padding:clamp(40px,5vw,64px) 0}
+.broker{gap:12px;text-decoration:none;color:var(--ink)}.broker img{height:44px}
+.broker span{display:flex;flex-direction:column;line-height:1.15}.broker strong{font:800 17px Archivo,sans-serif}.broker small{font-size:12px;color:var(--muted)}
+.courtesy{font-size:12px;color:var(--muted);margin:4px 0}
+.idx-note{margin-top:16px}
+.disclosures{margin-top:16px;color:#c8c8c8}.disclosures p{margin:0 0 6px}
+.prose{max-width:760px}.prose h2{font-size:24px;margin-top:1.4em}
+.check{font-size:14px;align-items:flex-start}.check input{margin-top:2px;flex:none}
+@media (max-width:420px){.broker small{display:none}}
+.page h2{font-size:28px;margin-top:1.3em}.page .tags{margin-bottom:8px}

@@ -12,14 +12,15 @@ BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
 
-V = 6  # bump to bust browser caches after CSS/JS changes
-NAV = [("index", "Home"), ("search", "Search"), ("sell", "Sell"), ("rentals", "Rentals"), ("faq", "FAQ"), ("contact", "Contact")]
+V = 7  # bump to bust browser caches after CSS/JS changes
+NAV = [("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("contact", "Contact")]
+ARMLS = "Listing information source: Arizona Regional Multiple Listing Service (ARMLS). All information should be verified by the recipient and none is guaranteed as accurate by ARMLS."
 
 def header(p, active):
     links = "".join(f'<a href="{p}{slug}.html"{" aria-current=\"page\"" if slug == active else ""}{" class=\"pill\"" if slug == "contact" else ""}>{label}</a>' for slug, label in NAV)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-  <a class="broker" href="{p}index.html" aria-label="DeLex Realty, Dave Fernandez Team home"><img src="{p}assets/img/delex-realty-red.png" alt="DeLex Realty" width="400" height="299"></a>
+  <a class="broker" href="{p}index.html"><img src="{p}assets/img/delex-realty-red.png" alt="" width="400" height="299"><span><strong>DeLex Realty</strong><small>Dave Fernandez Team at DeLex Realty</small></span></a>
   <button type="button" class="menu" aria-expanded="false" aria-controls="nav" onclick="const o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('nav').classList.toggle('open',o)">Menu</button>
   <nav id="nav" aria-label="Main">{links}</nav>
 </div></header>"""
@@ -33,8 +34,8 @@ def logos_footer(p):
 <footer class="foot"><div class="wrap foot-grid">
   <div><strong>Dave Fernandez Team</strong><br>DeLex Realty<br>10115 E Bell Rd. #105, Scottsdale, AZ 85260</div>
   <div>Dave Fernandez <a href="tel:+16029103002">602-910-3002</a><br>Jamie Mahalek <a href="tel:+16239102418">623-910-2418</a></div>
-  <nav aria-label="Footer">{" · ".join(f'<a href="{p}{slug}.html">{label}</a>' for slug, label in NAV)}</nav>
-</div><p class="wrap small">Listing data shown is sample data during development. Information deemed reliable but not guaranteed.</p></footer>"""
+  <nav aria-label="Footer">{" · ".join(f'<a href="{p}{slug}.html">{label}</a>' for slug, label in NAV)}<br><a href="{p}privacy.html">Privacy policy</a> · <a href="{p}accessibility.html">Accessibility</a></nav>
+</div><div class="wrap small disclosures"><p>The Dave Fernandez Team is part of DeLex Realty, 10115 E Bell Rd. #105, Scottsdale, AZ 85260. Jamie Jo Mahalek, REALTOR®, AZDRE #SA659532000. Equal Housing Opportunity.</p><p>{ARMLS}</p><p>Listings currently shown are sample data during development.</p></div></footer>"""
 
 out = ROOT / "listings"; out.mkdir(exist_ok=True)
 for old in out.glob("*.html"): old.unlink()
@@ -89,6 +90,7 @@ def page(i):
 <h1>{e(i['address'])}</h1>
 <p class="meta">{e(i['city'])}, AZ {e(i['zip'])} · {e(i['county'])} County · {e(i['status'])}{' · MLS ' + e(i['mls_number']) if i['mls_number'] else ''}</p>
 <p class="specs big">{e(specs(i))}</p>
+<p class="courtesy">{('Listing courtesy of ' + e(i['listing_office']) + ' · Source: ARMLS') if i.get('listing_office') else 'Public-record property data. Not an MLS listing.'}</p>
 <p>{e(i['remarks'])}</p>
 <p class="tags">{''.join(f'<span>{e(t)}</span>' for t in i['features'])}</p>
 <h2>Home details</h2><dl class="facts">{rows([('Type', i['type']), ('Style', i['style']), ('Year built', i['year_built']), ('New construction', 'Yes' if i['new_construction'] else 'No'), ('Stories', i['stories']), ('Garage spaces', i['garage_spaces']), ('HOA per month', money(i['hoa_monthly']) if i['hoa_monthly'] else 'None'), ('Property tax per year', money(i['tax_annual']))])}</dl>
@@ -98,7 +100,7 @@ def page(i):
 <h2>Ownership and tax</h2><dl class="facts">{rows([('Owner type', o['owner_type']), ('Owner occupied', 'Yes' if o['owner_occupied'] else 'No'), ('Estimated equity', f"{o['equity_pct']}%"), ('Tax lien', 'Yes' if o['tax_lien'] else 'No'), ('Years owned', o['years_owned'])])}</dl>
 <h2>Common questions</h2>{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in qa)}
 <p class="d-actions"><a class="btn" href="../contact.html?about={i['id']}">Ask about this property</a> <a class="btn ghost-btn" href="tel:+16029103002">Call 602-910-3002</a></p>
-<p class="small wrap-note">Sample listing during development. Information deemed reliable but not guaranteed.</p>
+<p class="small wrap-note">{ARMLS} Sample listing during development.</p>
 </main>
 {logos_footer("../")}
 </body></html>

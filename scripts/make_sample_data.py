@@ -67,7 +67,7 @@ for zp, city, area, lat, lng, district in ZIPS:
         if hoa and "No HOA" in feats: feats.remove("No HOA")
         owner_type = random.choices(["Individual", "Trust", "LLC / Corporate", "Bank-owned (REO)"], [10, 3, 3, .6])[0]
         mortgage = 0 if random.random() < .25 else int(price * random.uniform(.15, .85))
-        status = random.choices(["Active", "Coming Soon", "Under Contract", "Off-market"], [10, 2, 2, 2.5])[0]
+        status = random.choices(["Active", "Pending", "Off-market"], [10, 2, 2.5])[0]
         st = f"{random.randint(1000, 39999)} {random.choice('NSEW')} {random.choice(STREETS)} {random.choice(['Rd', 'Dr', 'Ln', 'Way', 'Trl', 'Ave'])}"
         style = None if kind in ("Land", "Commercial") else ("Modern Farmhouse" if new and random.random() < .5 else random.choice(RES_STYLES))
         rec = {
@@ -86,7 +86,7 @@ for zp, city, area, lat, lng, district in ZIPS:
                 "owner_type": owner_type, "owner_occupied": owner_type == "Individual" and random.random() < .7,
                 "equity_pct": round(100 * (1 - mortgage / price)) if price else None, "mortgage_balance": mortgage,
                 "tax_lien": random.random() < .06, "years_owned": random.randint(0, 30)},
-            "photos": [], "source": "sample",
+            "listing_office": None if status == "Off-market" else "Sample Listing Brokerage", "photos": [], "source": "sample",
         }
         if kind in ("Commercial", "Multi-Family"):
             noi = int(price * random.uniform(.05, .085))

@@ -42,11 +42,12 @@ def cached_get(url, headers=None, params=None, max_age=7):
 def armls_listings(limit, max_age):
     base, tok = os.environ.get("ARMLS_RESO_BASE_URL"), os.environ.get("ARMLS_RESO_TOKEN")
     if not (base and tok): raise SystemExit("Set ARMLS_RESO_BASE_URL and ARMLS_RESO_TOKEN in .env")
-    params = {"$filter": "StandardStatus eq 'Active' or StandardStatus eq 'Coming Soon' or StandardStatus eq 'Pending'", "$top": limit,
+    # ARMLS IDX rules: never show Coming Soon, expired or cancelled listings.
+    params = {"$filter": "StandardStatus eq 'Active' or StandardStatus eq 'Pending' or StandardStatus eq 'Active Under Contract'", "$top": limit,
               "$select": "ListingKey,ListingId,StandardStatus,ListPrice,UnparsedAddress,City,StateOrProvince,PostalCode,CountyOrParish,Latitude,Longitude,"
                          "PropertyType,PropertySubType,ArchitecturalStyle,NewConstructionYN,YearBuilt,StoriesTotal,BedroomsTotal,BathroomsTotalDecimal,"
                          "LivingArea,LotSizeSquareFeet,LotSizeDimensions,GarageSpaces,PoolPrivateYN,AssociationFee,AssociationFeeFrequency,TaxAnnualAmount,"
-                         "DaysOnMarket,PublicRemarks,ElementarySchool,MiddleOrJuniorSchool,HighSchool,HighSchoolDistrict,Zoning,ParcelNumber,SubdivisionName"}
+                         "DaysOnMarket,PublicRemarks,ListOfficeName,ElementarySchool,MiddleOrJuniorSchool,HighSchool,HighSchoolDistrict,Zoning,ParcelNumber,SubdivisionName"}
     return cached_get(base.rstrip("/") + "/Property", {"Authorization": f"Bearer {tok}"}, params, max_age).get("value", [])
 
 def attom(address1, address2, max_age):
@@ -97,7 +98,7 @@ def to_record(p, a, g):
         "ownership": {"owner_type": "LLC / Corporate" if corp else "Individual", "owner_occupied": (owner.get("absenteeownerstatus") or "") == "O",
                       "equity_pct": round(100 * (1 - mbal / price)) if price else None, "mortgage_balance": mbal,
                       "tax_lien": False, "years_owned": None},
-        "photos": [], "source": "armls+attom+regrid",
+        "listing_office": p.get("ListOfficeName"), "photos": [], "source": "armls+attom+regrid",
     }
 
 if __name__ == "__main__":
