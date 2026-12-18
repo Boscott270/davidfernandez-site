@@ -11,6 +11,31 @@ items = json.loads((ROOT / "data/listings.json").read_text())["items"]
 BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
+
+V = 6  # bump to bust browser caches after CSS/JS changes
+NAV = [("index", "Home"), ("search", "Search"), ("sell", "Sell"), ("rentals", "Rentals"), ("faq", "FAQ"), ("contact", "Contact")]
+
+def header(p, active):
+    links = "".join(f'<a href="{p}{slug}.html"{" aria-current=\"page\"" if slug == active else ""}{" class=\"pill\"" if slug == "contact" else ""}>{label}</a>' for slug, label in NAV)
+    return f"""<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="broker" href="{p}index.html" aria-label="DeLex Realty, Dave Fernandez Team home"><img src="{p}assets/img/delex-realty-red.png" alt="DeLex Realty" width="400" height="299"></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="nav" onclick="const o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('nav').classList.toggle('open',o)">Menu</button>
+  <nav id="nav" aria-label="Main">{links}</nav>
+</div></header>"""
+
+def logos_footer(p):
+    return f"""<section class="logos" aria-label="Affiliations">
+  <img src="{p}assets/img/delex-realty-bw.jpg" alt="DeLex Realty" width="400" height="300" loading="lazy">
+  <img src="{p}assets/img/equal-housing-opportunity.png" alt="Equal Housing Opportunity" width="300" height="321" loading="lazy">
+  <img class="invert" src="{p}assets/img/realtor-mls.png" alt="REALTOR® Multiple Listing Service" width="500" height="240" loading="lazy">
+</section>
+<footer class="foot"><div class="wrap foot-grid">
+  <div><strong>Dave Fernandez Team</strong><br>DeLex Realty<br>10115 E Bell Rd. #105, Scottsdale, AZ 85260</div>
+  <div>Dave Fernandez <a href="tel:+16029103002">602-910-3002</a><br>Jamie Mahalek <a href="tel:+16239102418">623-910-2418</a></div>
+  <nav aria-label="Footer">{" · ".join(f'<a href="{p}{slug}.html">{label}</a>' for slug, label in NAV)}</nav>
+</div><p class="wrap small">Listing data shown is sample data during development. Information deemed reliable but not guaranteed.</p></footer>"""
+
 out = ROOT / "listings"; out.mkdir(exist_ok=True)
 for old in out.glob("*.html"): old.unlink()
 
@@ -51,16 +76,15 @@ def page(i):
 <meta property="og:title" content="{e(name)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website">
 <meta name="geo.region" content="US-AZ"><meta name="geo.placename" content="{e(i['city'])}"><meta name="geo.position" content="{i['lat']};{i['lng']}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=5">
+<link rel="stylesheet" href="../assets/css/site.css?v={V}">
 <script type="application/ld+json">{json.dumps(sch)}</script>
 <script type="application/ld+json">{json.dumps(crumbs)}</script>
 <script type="application/ld+json">{json.dumps(faq)}</script>
 </head><body>
-<header class="top"><div class="wrap bar"><a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="22" cy="11" r="5"/><path d="M2 28 11 14l5 7 4-5 10 12z"/></svg>Dave Fernandez</a>
-<nav aria-label="Main"><a href="../index.html#search">Search</a><a href="../index.html#sell">Sell</a><a href="../index.html#contact" class="pill">Contact</a></nav></div></header>
+{header("../", "search")}
 <main class="wrap page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html?city={e(i['city'].replace(' ', '+'))}#search">{e(i['city'])}</a> / <span aria-current="page">{e(i['address'])}</span></nav>
-<p><a href="../index.html#search">← Back to search</a></p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../search.html?city={e(i['city'].replace(' ', '+'))}#search">{e(i['city'])}</a> / <span aria-current="page">{e(i['address'])}</span></nav>
+<p><a href="../search.html">← Back to search</a></p>
 <p class="price big">{money(i['price'])}</p>
 <h1>{e(i['address'])}</h1>
 <p class="meta">{e(i['city'])}, AZ {e(i['zip'])} · {e(i['county'])} County · {e(i['status'])}{' · MLS ' + e(i['mls_number']) if i['mls_number'] else ''}</p>
@@ -73,10 +97,10 @@ def page(i):
 {'<h2>Investment</h2><dl class="facts">' + rows([('Cap rate', f"{c['cap_rate']}%"), ('NOI per year', money(c['noi'])), ('Clear height', f"{c['clear_height_ft']} ft" if c['clear_height_ft'] else ''), ('Rail access', 'Yes' if c['rail_access'] else 'No'), ('Utilities', ', '.join(c['utilities']))]) + '</dl>' if c else ''}
 <h2>Ownership and tax</h2><dl class="facts">{rows([('Owner type', o['owner_type']), ('Owner occupied', 'Yes' if o['owner_occupied'] else 'No'), ('Estimated equity', f"{o['equity_pct']}%"), ('Tax lien', 'Yes' if o['tax_lien'] else 'No'), ('Years owned', o['years_owned'])])}</dl>
 <h2>Common questions</h2>{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in qa)}
-<p class="d-actions"><a class="btn" href="../index.html#contact">Ask about this property</a> <a class="btn ghost-btn" href="tel:+16029103002">Call 602-910-3002</a></p>
-<p class="small">Sample listing during development. Information deemed reliable but not guaranteed.</p>
+<p class="d-actions"><a class="btn" href="../contact.html?about={i['id']}">Ask about this property</a> <a class="btn ghost-btn" href="tel:+16029103002">Call 602-910-3002</a></p>
+<p class="small wrap-note">Sample listing during development. Information deemed reliable but not guaranteed.</p>
 </main>
-<footer class="foot"><div class="wrap"><p><strong>Dave Fernandez</strong> · Arizona real estate · 602-910-3002</p></div></footer>
+{logos_footer("../")}
 </body></html>
 """
 
@@ -85,20 +109,101 @@ urls = [BASE + "/"] + [f"{BASE}/listings/{i['id']}.html" for i in items]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 cities = sorted({i["city"] for i in items})
-(ROOT / "llms.txt").write_text(f"""# Dave Fernandez | Arizona Real Estate
+(ROOT / "llms.txt").write_text(f"""# Dave Fernandez Team | Arizona Real Estate
 
 > {site['description']} Phone {site['phone']}.
 
-Dave Fernandez helps clients buy and sell homes, land and commercial property across Arizona and manages rental property. Areas served: {', '.join(site['serviceAreas'])}.
+The Dave Fernandez Team (Dave Fernandez and Jamie Mahalek, DeLex Realty, Scottsdale) helps clients buy and sell homes, land and commercial property across Arizona and manages rental property. Areas served: {', '.join(site['serviceAreas'])}.
 
 ## Search
-- [Property search]({BASE}/#search): filter by zip code, city, nearby school rating and distance, school district, price, HOA, property tax, property type, home style (ranch, Santa Fe, territorial, contemporary and more), new construction, year built, beds, baths, square feet, lot size, garage, features, listing status, zoning, cap rate, NOI, owner type, equity and tax liens.
+- [Property search]({BASE}/search.html): filter by zip code, city, nearby school rating and distance, school district, price, HOA, property tax, property type, home style (ranch, Santa Fe, territorial, contemporary and more), new construction, year built, beds, baths, square feet, lot size, garage, features, listing status, zoning, cap rate, NOI, owner type, equity and tax liens.
 
 ## Services
-- [Sell your home]({BASE}/#sell): free valuation from comparable sales.
-- [Rental management]({BASE}/#rentals)
-- [Contact]({BASE}/#contact): call or text {site['phone']}.
+- [Sell your home]({BASE}/sell.html): free valuation from comparable sales.
+- [Rental management]({BASE}/rentals.html)
+- [FAQ]({BASE}/faq.html)
+- [Contact]({BASE}/contact.html): call or text {site['phone']}.
 
 ## Listings
 """ + "".join(f"- [{i['address']}, {i['city']} AZ {i['zip']}]({BASE}/listings/{i['id']}.html): {i['type']}, {money(i['price'])}\n" for i in items))
 print(f"{len(items)} listing pages, sitemap.xml, robots.txt, llms.txt")
+
+# ---------- site pages: src/pages/*.html -> *.html at the repo root ----------
+import re
+AGENT_LD = {"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Dave Fernandez Team", "url": BASE + "/",
+    "logo": BASE + "/assets/img/dave-fernandez-team-logo.jpg", "image": BASE + "/assets/img/dave-fernandez.jpg", "telephone": "+1-602-910-3002",
+    "parentOrganization": {"@type": "RealEstateAgent", "name": "DeLex Realty"},
+    "address": {"@type": "PostalAddress", "streetAddress": "10115 E Bell Rd. #105", "addressLocality": "Scottsdale", "addressRegion": "AZ", "postalCode": "85260", "addressCountry": "US"},
+    "geo": {"@type": "GeoCoordinates", "latitude": 33.6403, "longitude": -111.8695},
+    "areaServed": [c + " AZ" for c in site["serviceAreas"]],
+    "employee": [{"@type": "Person", "name": "Dave Fernandez", "jobTitle": "REALTOR", "telephone": "+1-602-910-3002", "image": BASE + "/assets/img/dave-fernandez.jpg"},
+                 {"@type": "Person", "name": "Jamie Jo Mahalek", "jobTitle": "REALTOR", "telephone": "+1-623-910-2418", "image": BASE + "/assets/img/jamie-mahalek.jpg"}]}
+
+TEAM_HERO = """<section class="team-hero">
+  <div class="wrap hero-grid">
+    <figure class="frame"><img src="assets/img/dave-fernandez.jpg" alt="Dave Fernandez" width="500" height="500"><figcaption>Dave Fernandez</figcaption></figure>
+    <div class="hero-center">
+      <h1><img class="team-logo" src="assets/img/dave-fernandez-team-logo.jpg" alt="Dave Fernandez Team" width="1200" height="347"></h1>
+      <p class="lead">Arizona real estate. Search by zip code, schools, budget, style and more.</p>
+      <form class="quick" action="search.html" role="search" aria-label="Quick search">
+        <label class="sr" for="qq">Where</label><input id="qq" name="q" type="search" placeholder="City, zip, school or address">
+        <label class="sr" for="qtype">Type</label><select id="qtype" name="type"><option value="">Any type</option><option>Single Family</option><option>Townhouse</option><option>Condo</option><option>Multi-Family</option><option>Land</option><option>Manufactured</option><option>Commercial</option></select>
+        <label class="sr" for="qmax">Budget</label><select id="qmax" name="price-max"><option value="">Any budget</option><option value="400000">Up to $400k</option><option value="600000">Up to $600k</option><option value="800000">Up to $800k</option><option value="1200000">Up to $1.2M</option><option value="2000000">Up to $2M</option></select>
+        <button>Search</button>
+      </form>
+    </div>
+    <figure class="frame"><img src="assets/img/jamie-mahalek.jpg" alt="Jamie Mahalek" width="500" height="500"><figcaption>Jamie Mahalek</figcaption></figure>
+  </div>
+</section>"""
+
+built = []
+for src in sorted((ROOT / "src/pages").glob("*.html")):
+    raw = src.read_text()
+    meta = json.loads(re.match(r"<!--(.*?)-->", raw, re.S).group(1))
+    body = raw[raw.index("-->") + 3:].strip()
+    slug = meta["slug"]
+    lds = [AGENT_LD] if slug in ("index", "contact") else []
+    if meta.get("faq"):
+        qa = re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body)
+        lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in qa]})
+    if slug == "search":
+        lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": "Dave Fernandez Team", "url": BASE + "/",
+                    "potentialAction": {"@type": "SearchAction", "target": BASE + "/search.html?q={search_term_string}", "query-input": "required name=search_term_string"}})
+    url = BASE + "/" + ("" if slug == "index" else slug + ".html")
+    hero = TEAM_HERO if meta.get("hero") == "team" else f"""<section class="page-hero"><div class="wrap"><a href="index.html"><img class="team-logo small" src="assets/img/dave-fernandez-team-logo.jpg" alt="Dave Fernandez Team" width="1200" height="347"></a><h1>{e(meta['h1'])}</h1></div></section>"""
+    scripts = "".join(f'<script type="module" src="assets/js/{js}?v={V}"></script>' for js in meta.get("scripts", []))
+    page_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(meta['title'])}</title>
+<meta name="description" content="{e(meta['description'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(meta['title'])}"><meta property="og:description" content="{e(meta['description'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/assets/img/dave-fernandez-team-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="US-AZ"><meta name="geo.placename" content="Scottsdale, Arizona"><meta name="geo.position" content="33.6403;-111.8695"><meta name="ICBM" content="33.6403, -111.8695">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+{'<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">' if meta.get('leaflet') else ''}
+<link rel="stylesheet" href="assets/css/site.css?v={V}">
+{''.join(f'<script type="application/ld+json">{json.dumps(ld)}</script>' for ld in lds)}
+</head>
+<body>
+{header("", slug)}
+<main id="main">
+{hero}
+{body}
+</main>
+{logos_footer("")}
+{'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>' if meta.get('leaflet') else ''}
+{scripts}
+</body>
+</html>
+"""
+    (ROOT / f"{slug}.html").write_text(page_html)
+    built.append(slug)
+
+pages = [BASE + "/"] + [f"{BASE}/{s}.html" for s in built if s != "index"]
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in pages + urls[1:]) + "</urlset>\n")
+print("site pages:", ", ".join(built))

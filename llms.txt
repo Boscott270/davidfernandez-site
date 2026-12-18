@@ -1,16 +1,17 @@
-# Dave Fernandez | Arizona Real Estate
+# Dave Fernandez Team | Arizona Real Estate
 
 > Search Arizona homes, land and commercial property by zip code, nearby schools, budget, style, year built and more. Buy, sell or manage a rental with Dave Fernandez. Phone 602-910-3002.
 
-Dave Fernandez helps clients buy and sell homes, land and commercial property across Arizona and manages rental property. Areas served: Phoenix, Scottsdale, Cave Creek, Chandler, Gilbert, Tempe, Mesa, Peoria, Glendale, Queen Creek, Goodyear, Sedona, Tucson.
+The Dave Fernandez Team (Dave Fernandez and Jamie Mahalek, DeLex Realty, Scottsdale) helps clients buy and sell homes, land and commercial property across Arizona and manages rental property. Areas served: Phoenix, Scottsdale, Cave Creek, Chandler, Gilbert, Tempe, Mesa, Peoria, Glendale, Queen Creek, Goodyear, Sedona, Tucson.
 
 ## Search
-- [Property search](https://davefernandez.net/#search): filter by zip code, city, nearby school rating and distance, school district, price, HOA, property tax, property type, home style (ranch, Santa Fe, territorial, contemporary and more), new construction, year built, beds, baths, square feet, lot size, garage, features, listing status, zoning, cap rate, NOI, owner type, equity and tax liens.
+- [Property search](https://davefernandez.net/search.html): filter by zip code, city, nearby school rating and distance, school district, price, HOA, property tax, property type, home style (ranch, Santa Fe, territorial, contemporary and more), new construction, year built, beds, baths, square feet, lot size, garage, features, listing status, zoning, cap rate, NOI, owner type, equity and tax liens.
 
 ## Services
-- [Sell your home](https://davefernandez.net/#sell): free valuation from comparable sales.
-- [Rental management](https://davefernandez.net/#rentals)
-- [Contact](https://davefernandez.net/#contact): call or text 602-910-3002.
+- [Sell your home](https://davefernandez.net/sell.html): free valuation from comparable sales.
+- [Rental management](https://davefernandez.net/rentals.html)
+- [FAQ](https://davefernandez.net/faq.html)
+- [Contact](https://davefernandez.net/contact.html): call or text 602-910-3002.
 
 ## Listings
 - [39374 W Saguaro Dr, Scottsdale AZ 85251](https://davefernandez.net/listings/az-001.html): Commercial, $1,646,000

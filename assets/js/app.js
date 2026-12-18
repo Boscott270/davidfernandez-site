@@ -62,7 +62,6 @@ function control(f) {
 function buildFilters() {
   $('#filters').innerHTML = cfg.groups.map(g => `<details class="group"${g.open ? ' open' : ''}><summary>${esc(g.label)}</summary><div class="group-body">${g.filters.map(control).join('')}</div></details>`).join('');
   $('#sort').innerHTML = cfg.sort.map(s => `<option value="${s.id}">${esc(s.label)}</option>`).join('');
-  $('#qtype').innerHTML += uniq('type').map(t => `<option>${esc(t)}</option>`).join('');
 }
 
 function paramsToForm() {
@@ -220,7 +219,7 @@ function openDetail(id) {
     <p class="small">District: ${esc(i.school_district)}</p>
     ${c ? `<h3>Investment</h3><dl class="facts">${row('Cap rate', c.cap_rate + '%')}${row('NOI', money(c.noi) + ' / year')}${row('Clear height', c.clear_height_ft ? c.clear_height_ft + ' ft' : '')}${row('Rail access', c.rail_access ? 'Yes' : 'No')}${row('Utilities', (c.utilities || []).join(', '))}</dl>` : ''}
     <h3>Ownership and tax</h3><dl class="facts">${row('Owner type', o.owner_type)}${row('Owner occupied', o.owner_occupied ? 'Yes' : 'No')}${row('Estimated equity', o.equity_pct != null ? o.equity_pct + '%' : '')}${row('Mortgage balance', o.mortgage_balance ? money(o.mortgage_balance) : 'None recorded')}${row('Tax lien', o.tax_lien ? 'Yes' : 'No')}${row('Years owned', o.years_owned)}</dl>
-    <div class="d-actions"><a class="btn" href="#contact" data-ask="${esc(i.id)}">Ask about this property</a>
+    <div class="d-actions"><a class="btn" href="contact.html?about=${encodeURIComponent(i.id)}">Ask about this property</a>
       <a class="btn ghost-btn" href="listings/${esc(i.id)}.html">Full listing page</a>
       <a class="link" href="https://www.google.com/maps/search/?api=1&query=${i.lat},${i.lng}" target="_blank" rel="noopener">Open in Google Maps</a></div>`;
   const d = $('#detail');
@@ -241,15 +240,11 @@ function bind() {
     state.params.delete(k); rest.forEach(x => state.params.append(k, x)); state.page = 1;
     paramsToForm(); render();
   });
-  $('#pager').addEventListener('click', e => { const b = e.target.closest('[data-page]'); if (!b) return; state.page = Number(b.dataset.page); render(); $('#search').scrollIntoView({ behavior: 'smooth' }); });
+  $('#pager').addEventListener('click', e => { const b = e.target.closest('[data-page]'); if (!b) return; state.page = Number(b.dataset.page); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-open]');
     if (o) { e.preventDefault(); openDetail(o.dataset.open); return; }
     if (e.target.closest('[data-close]') || e.target === $('#detail')) $('#detail').close();
-    const ask = e.target.closest('[data-ask]');
-    if (ask) { const i = items.find(x => x.id === ask.dataset.ask); $('#detail').close(); $('#c-msg').value = `I'd like to know more about ${i.address}, ${i.city} AZ ${i.zip} (${money(i.price)}).`; }
-    const topic = e.target.closest('[data-topic]');
-    if (topic) $('#c-msg').value = { valuation: "I'd like a free valuation of my home at: ", rental: "I'd like to talk about managing my rental at: " }[topic.dataset.topic] || '';
   });
   $('#cards').addEventListener('mouseover', e => { const c = e.target.closest('.card'); if (c) highlight(c.dataset.id, true); });
   $('#cards').addEventListener('mouseout', e => { const c = e.target.closest('.card'); if (c) highlight(c.dataset.id, false); });
@@ -261,34 +256,8 @@ function bind() {
     const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
     e.currentTarget.setAttribute('aria-expanded', open); $('#filter-panel').classList.toggle('open', open);
   });
-  $('#quick').addEventListener('submit', e => {
-    e.preventDefault();
-    const p = new URLSearchParams();
-    if ($('#qq').value.trim()) p.set('q', $('#qq').value.trim());
-    if ($('#qtype').value) p.set('type', $('#qtype').value);
-    if ($('#qmax').value) p.set('price-max', $('#qmax').value);
-    state.params = p; state.page = 1; paramsToForm(); render();
-    $('#search').scrollIntoView({ behavior: 'smooth' });
-  });
-  $('#contact-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const d = new FormData(e.target);
-    const body = `${d.get('message')}\n\n${d.get('name')} ${d.get('phone')} ${d.get('email')}`.trim();
-    const done = $('#c-done');
-    done.hidden = false;
-    done.innerHTML = `Thanks, ${esc(d.get('name'))}. Online sending is being set up, so for now <a href="sms:+16029103002?&body=${encodeURIComponent(body)}">text this message</a> or call 602-910-3002.`;
-  });
 }
 
-function extras() {
-  const areas = [...new Set(items.map(i => i.city))].sort();
-  $('#areas').innerHTML = areas.map(a => `<li><a href="?city=${encodeURIComponent(a)}#search" data-city="${esc(a)}">${esc(a)}</a></li>`).join('');
-  $('#areas').addEventListener('click', e => { const a = e.target.closest('[data-city]'); if (!a) return; e.preventDefault(); state.params = new URLSearchParams({ city: a.dataset.city }); paramsToForm(); render(); $('#search').scrollIntoView({ behavior: 'smooth' }); });
-  const c = items.filter(i => i.commercial);
-  const avgCap = c.length ? (c.reduce((s, i) => s + i.commercial.cap_rate, 0) / c.length).toFixed(1) : '–';
-  $('#stats').innerHTML = [[items.length, 'properties in the search'], [new Set(items.map(i => i.zip)).size, 'Arizona zip codes'], [avgCap + '%', 'average cap rate, income listings']]
-    .map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
-}
 
 (async () => {
   try {
@@ -297,5 +266,5 @@ function extras() {
   } catch (e) { $('#cards').innerHTML = `<p class="empty">Listings could not load (${esc(e.message)}).</p>`; return; }
   for (const i of items) i._bestSchool = Math.max(0, ...(i.schools || []).filter(s => s.distance_mi <= 3).map(s => s.rating));
   allFilters = cfg.groups.flatMap(g => g.filters);
-  buildFilters(); readUrl(); paramsToForm(); initMap(); bind(); extras(); render();
+  buildFilters(); readUrl(); paramsToForm(); initMap(); bind(); render();
 })();

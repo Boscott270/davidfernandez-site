@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://davefernandez.net/</loc></url>
+  <url><loc>https://davefernandez.net/contact.html</loc></url>
+  <url><loc>https://davefernandez.net/faq.html</loc></url>
+  <url><loc>https://davefernandez.net/rentals.html</loc></url>
+  <url><loc>https://davefernandez.net/search.html</loc></url>
+  <url><loc>https://davefernandez.net/sell.html</loc></url>
   <url><loc>https://davefernandez.net/listings/az-001.html</loc></url>
   <url><loc>https://davefernandez.net/listings/az-002.html</loc></url>
   <url><loc>https://davefernandez.net/listings/az-003.html</loc></url>

@@ -1,0 +1,32 @@
+<!--{"slug":"search","title":"Search Arizona Homes, Land and Commercial Property | Dave Fernandez Team","description":"Search Arizona property by zip code, nearby schools, budget, HOA, home style, new construction, year built, zoning, cap rate, equity and more.","h1":"Search Arizona property","scripts":["app.js"],"leaflet":true}-->
+<section id="search" class="search wrap" aria-label="Property search">
+  <p class="sample">Listings shown are sample data until the live MLS feed is connected.</p>
+  <div class="app">
+    <aside class="filters" id="filter-panel">
+      <div class="filters-top"><strong>Filters</strong><button type="button" class="link" id="clear">Clear all</button></div>
+      <form id="filters" aria-label="Filters"></form>
+    </aside>
+    <div class="results">
+      <div class="toolbar">
+        <button type="button" class="ghost" id="toggle-filters" aria-controls="filter-panel" aria-expanded="false">Filters</button>
+        <p id="count" class="count" aria-live="polite"></p>
+        <label class="sr" for="sort">Sort</label>
+        <select id="sort"></select>
+        <div class="views" role="group" aria-label="View">
+          <button type="button" data-view="split" aria-pressed="true">Map + list</button>
+          <button type="button" data-view="list" aria-pressed="false">List</button>
+          <button type="button" data-view="map" aria-pressed="false">Map</button>
+        </div>
+      </div>
+      <div id="chips" class="chips"></div>
+      <div class="panes" data-view="split">
+        <div id="map" class="map" role="region" aria-label="Map of results"></div>
+        <div>
+          <div id="cards" class="cards"></div>
+          <nav id="pager" class="pager" aria-label="Result pages"></nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog id="detail" aria-labelledby="d-title"><div id="d-body"></div></dialog>
