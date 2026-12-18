@@ -31,7 +31,10 @@ jobs:
       - if: steps.check.outputs.skip != 'true'
         name: Restore API response cache
         uses: actions/cache@v4
-        with: { path: cache, key: api-cache-${{ github.run_id }}, restore-keys: api-cache- }
+        with:
+          path: cache
+          key: api-cache-${{ github.run_id }}
+          restore-keys: api-cache-
       - if: steps.check.outputs.skip != 'true'
         run: |
           pip install requests python-dotenv
