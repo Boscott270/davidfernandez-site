@@ -30,7 +30,7 @@ SCHOOL_NAMES = ["Desert Willow", "Sonoran Trails", "Copper Ridge", "Mesquite", "
                 "Highland", "Basha", "Mountain Pointe", "Corona del Sol", "Chaparral", "Hamilton", "Perry", "Liberty"]
 RES_STYLES = ["Ranch", "Contemporary", "Santa Fe / Pueblo", "Territorial", "Spanish / Mediterranean", "Modern Farmhouse", "Mid-Century Modern", "Craftsman"]
 FEATURES = ["Pool", "Spa", "Mountain views", "RV gate", "Casita / guest house", "Solar owned", "Golf course lot", "Corner lot", "Cul-de-sac",
-            "Horse property", "Single level", "Basement", "Gated community", "No HOA", "Owned solar", "EV charger", "Smart home"]
+            "Horse property", "Single level", "Basement", "Gated community", "No HOA", "EV charger", "Smart home"]
 ZONING_COM = ["C-2", "C-3", "CP/GCP", "A-1", "A-2", "PAD", "C-O"]
 REMARKS = ["Remodeled kitchen with quartz counters", "split floor plan", "north/south exposure", "diving pool", "three-car garage",
            "walking distance to trails", "owned solar with low electric bills", "RV gate with side yard", "new roof 2024", "seller financing available",
@@ -55,7 +55,7 @@ for zp, city, area, lat, lng, district in ZIPS:
         beds = 0 if kind in ("Land", "Commercial") else (random.randint(1, 2) if kind == "Condo" else random.randint(2, 6))
         baths = 0 if beds == 0 else random.choice([1, 1.5, 2, 2, 2.5, 3, 3.5, 4]) if beds > 2 else random.choice([1, 1.5, 2])
         sqft = 0 if kind == "Land" else (random.randint(4000, 42000) if kind == "Commercial" else random.randint(700, 1500) if kind == "Condo" else random.randint(1200, 5200))
-        lot_w, lot_d = random.choice([(60, 110), (70, 120), (80, 130), (100, 150), (150, 290), (210, 420)]) if kind != "Condo" else (0, 0)
+        lot_w, lot_d = random.choice([(60, 110), (70, 120), (80, 130), (100, 150), (150, 290), (210, 420)]) if kind not in ("Condo", "Townhouse") else ((0, 0) if kind == "Condo" else (30, 70))
         price = {"Single Family": sqft * random.randint(260, 520), "Townhouse": sqft * random.randint(240, 360), "Condo": sqft * random.randint(240, 420),
                  "Multi-Family": sqft * random.randint(220, 330) + 200000, "Land": random.randint(90, 900) * 1000,
                  "Manufactured": random.randint(110, 260) * 1000, "Commercial": sqft * random.randint(150, 330)}[kind]
