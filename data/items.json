@@ -1,15 +1,285 @@
 {
-  "_comment": "SAMPLE DATA. Replace with the real catalog. Every item needs a unique id; fields used by filters.json must exist on each item.",
-  "items": [
-    { "id": "consult-basic", "title": "Starter Consultation", "category": "Consulting", "location": "Remote", "price": 75, "tags": ["Online", "Same week"], "featured": true, "date": "2026-11-02", "summary": "A one hour session to scope your project and next steps.", "image": "" },
-    { "id": "consult-pro", "title": "Strategy Session", "category": "Consulting", "location": "In person", "price": 250, "tags": ["In person", "Report included"], "featured": false, "date": "2026-10-14", "summary": "Half day working session with a written plan.", "image": "" },
-    { "id": "web-landing", "title": "Landing Page Build", "category": "Web", "location": "Remote", "price": 600, "tags": ["Online", "SEO ready"], "featured": true, "date": "2026-12-01", "summary": "Single page site with forms, analytics and SEO basics.", "image": "" },
-    { "id": "web-store", "title": "Online Store Setup", "category": "Web", "location": "Remote", "price": 1500, "tags": ["Online", "SEO ready", "Report included"], "featured": true, "date": "2026-12-10", "summary": "Full storefront with products, checkout and shipping rules.", "image": "" },
-    { "id": "seo-audit", "title": "SEO Audit", "category": "Marketing", "location": "Remote", "price": 300, "tags": ["Online", "Report included"], "featured": false, "date": "2026-09-20", "summary": "Technical and content audit with a prioritized fix list.", "image": "" },
-    { "id": "backlinks", "title": "Backlink Campaign", "category": "Marketing", "location": "Remote", "price": 450, "tags": ["Online", "SEO ready"], "featured": false, "date": "2026-11-18", "summary": "Outreach to earn quality links from relevant sites.", "image": "" },
-    { "id": "photo-product", "title": "Product Photography", "category": "Media", "location": "In person", "price": 400, "tags": ["In person", "Same week"], "featured": false, "date": "2026-08-30", "summary": "Studio shots of up to 20 products, edited for web.", "image": "" },
-    { "id": "video-promo", "title": "Promo Video", "category": "Media", "location": "In person", "price": 900, "tags": ["In person"], "featured": true, "date": "2026-10-01", "summary": "60 second promo video, filmed and edited.", "image": "" },
-    { "id": "support-monthly", "title": "Monthly Site Care", "category": "Web", "location": "Remote", "price": 125, "tags": ["Online", "Same week"], "featured": false, "date": "2026-07-12", "summary": "Updates, backups, uptime checks and small edits each month.", "image": "" },
-    { "id": "email-setup", "title": "Email Marketing Setup", "category": "Marketing", "location": "Remote", "price": 350, "tags": ["Online", "Report included"], "featured": false, "date": "2026-12-05", "summary": "List, signup forms and a welcome series ready to send.", "image": "" }
-  ]
+ "_comment": "SAMPLE LISTINGS, not real properties. Replace with a real MLS/IDX feed export. Each item needs a unique id; fields used in filters.json must exist on every item.",
+ "items": [
+  {
+   "id": "7140-e-camelback-rd-2",
+   "title": "2 bed condo in Scottsdale",
+   "address": "7140 E Camelback Rd #2",
+   "city": "Scottsdale",
+   "state": "AZ",
+   "area": "South Scottsdale",
+   "type": "Condos",
+   "beds": 2,
+   "baths": 2,
+   "sqft": 1180,
+   "price": 489000,
+   "features": [
+    "Pool",
+    "Gated"
+   ],
+   "listed": "2026-12-01",
+   "summary": "Condos in South Scottsdale. Pool, Gated.",
+   "image": ""
+  },
+  {
+   "id": "10288-e-desert-cove",
+   "title": "4 bed single family in Scottsdale",
+   "address": "10288 E Desert Cove",
+   "city": "Scottsdale",
+   "state": "AZ",
+   "area": "North Scottsdale",
+   "type": "Single Family",
+   "beds": 4,
+   "baths": 3.5,
+   "sqft": 3420,
+   "price": 1395000,
+   "features": [
+    "Pool",
+    "Mountain views",
+    "3+ car garage"
+   ],
+   "listed": "2026-12-04",
+   "summary": "Single Family in North Scottsdale. Pool, Mountain views, 3+ car garage.",
+   "image": ""
+  },
+  {
+   "id": "21850-n-45th-way",
+   "title": "3 bed single family in Phoenix",
+   "address": "21850 N 45th Way",
+   "city": "Phoenix",
+   "state": "AZ",
+   "area": "North Phoenix & Desert Ridge",
+   "type": "Single Family",
+   "beds": 3,
+   "baths": 2,
+   "sqft": 1840,
+   "price": 565000,
+   "features": [
+    "Pool",
+    "Single level"
+   ],
+   "listed": "2026-12-07",
+   "summary": "Single Family in North Phoenix & Desert Ridge. Pool, Single level.",
+   "image": ""
+  },
+  {
+   "id": "4502-e-lafayette-blvd",
+   "title": "5 bed single family in Phoenix",
+   "address": "4502 E Lafayette Blvd",
+   "city": "Phoenix",
+   "state": "AZ",
+   "area": "Arcadia - Biltmore - Central Phoenix",
+   "type": "Single Family",
+   "beds": 5,
+   "baths": 4,
+   "sqft": 4100,
+   "price": 2650000,
+   "features": [
+    "Pool",
+    "Guest house",
+    "Mountain views"
+   ],
+   "listed": "2026-12-10",
+   "summary": "Single Family in Arcadia - Biltmore - Central Phoenix. Pool, Guest house, Mountain views.",
+   "image": ""
+  },
+  {
+   "id": "2404-e-biltmore-cir-108",
+   "title": "1 bed condo in Phoenix",
+   "address": "2404 E Biltmore Cir #108",
+   "city": "Phoenix",
+   "state": "AZ",
+   "area": "Arcadia - Biltmore - Central Phoenix",
+   "type": "Condos",
+   "beds": 1,
+   "baths": 1,
+   "sqft": 780,
+   "price": 315000,
+   "features": [
+    "Gated"
+   ],
+   "listed": "2026-12-13",
+   "summary": "Condos in Arcadia - Biltmore - Central Phoenix. Gated.",
+   "image": ""
+  },
+  {
+   "id": "38415-n-spur-cross-rd",
+   "title": "Lot in Cave Creek",
+   "address": "38415 N Spur Cross Rd",
+   "city": "Cave Creek",
+   "state": "AZ",
+   "area": "Cave Creek - Desert Hills",
+   "type": "Land",
+   "beds": 0,
+   "baths": 0,
+   "sqft": 0,
+   "price": 295000,
+   "features": [
+    "Mountain views",
+    "Horse property"
+   ],
+   "listed": "2026-11-16",
+   "summary": "Land in Cave Creek - Desert Hills. Mountain views, Horse property.",
+   "image": ""
+  },
+  {
+   "id": "6620-e-rancho-del-oro",
+   "title": "4 bed single family in Cave Creek",
+   "address": "6620 E Rancho Del Oro",
+   "city": "Cave Creek",
+   "state": "AZ",
+   "area": "Cave Creek - Desert Hills",
+   "type": "Single Family",
+   "beds": 4,
+   "baths": 3,
+   "sqft": 2950,
+   "price": 945000,
+   "features": [
+    "Horse property",
+    "RV parking",
+    "Mountain views"
+   ],
+   "listed": "2026-11-19",
+   "summary": "Single Family in Cave Creek - Desert Hills. Horse property, RV parking, Mountain views.",
+   "image": ""
+  },
+  {
+   "id": "1735-s-mesquite-dr",
+   "title": "4 bed single family in Gilbert",
+   "address": "1735 S Mesquite Dr",
+   "city": "Gilbert",
+   "state": "AZ",
+   "area": "Chandler - Gilbert - Tempe - Mesa",
+   "type": "Single Family",
+   "beds": 4,
+   "baths": 2.5,
+   "sqft": 2380,
+   "price": 615000,
+   "features": [
+    "Pool",
+    "RV parking"
+   ],
+   "listed": "2026-11-22",
+   "summary": "Single Family in Chandler - Gilbert - Tempe - Mesa. Pool, RV parking.",
+   "image": ""
+  },
+  {
+   "id": "820-w-university-dr-14",
+   "title": "3 bed townhouse in Tempe",
+   "address": "820 W University Dr #14",
+   "city": "Tempe",
+   "state": "AZ",
+   "area": "Chandler - Gilbert - Tempe - Mesa",
+   "type": "Townhouse",
+   "beds": 3,
+   "baths": 2.5,
+   "sqft": 1520,
+   "price": 399000,
+   "features": [
+    "Gated",
+    "Single level"
+   ],
+   "listed": "2026-11-25",
+   "summary": "Townhouse in Chandler - Gilbert - Tempe - Mesa. Gated, Single level.",
+   "image": ""
+  },
+  {
+   "id": "4515-e-pueblo-ave",
+   "title": "6 bed multi-family in Mesa",
+   "address": "4515 E Pueblo Ave",
+   "city": "Mesa",
+   "state": "AZ",
+   "area": "Chandler - Gilbert - Tempe - Mesa",
+   "type": "Multi-Family",
+   "beds": 6,
+   "baths": 4,
+   "sqft": 2800,
+   "price": 749000,
+   "features": [
+    "RV parking"
+   ],
+   "listed": "2026-11-01",
+   "summary": "Multi-Family in Chandler - Gilbert - Tempe - Mesa. RV parking.",
+   "image": ""
+  },
+  {
+   "id": "15230-n-59th-ave",
+   "title": "2 bed mobile home in Glendale",
+   "address": "15230 N 59th Ave",
+   "city": "Glendale",
+   "state": "AZ",
+   "area": "Northwest Phoenix",
+   "type": "Mobile Home",
+   "beds": 2,
+   "baths": 2,
+   "sqft": 1100,
+   "price": 145000,
+   "features": [
+    "Single level"
+   ],
+   "listed": "2026-10-04",
+   "summary": "Mobile Home in Northwest Phoenix. Single level.",
+   "image": ""
+  },
+  {
+   "id": "8925-w-utopia-rd",
+   "title": "3 bed single family in Peoria",
+   "address": "8925 W Utopia Rd",
+   "city": "Peoria",
+   "state": "AZ",
+   "area": "Northwest Phoenix",
+   "type": "Single Family",
+   "beds": 3,
+   "baths": 2,
+   "sqft": 1650,
+   "price": 439000,
+   "features": [
+    "Single level",
+    "Pool"
+   ],
+   "listed": "2026-10-07",
+   "summary": "Single Family in Northwest Phoenix. Single level, Pool.",
+   "image": ""
+  },
+  {
+   "id": "4318-e-mountain-sky-ave",
+   "title": "4 bed single family in Phoenix",
+   "address": "4318 E Mountain Sky Ave",
+   "city": "Phoenix",
+   "state": "AZ",
+   "area": "Ahwatukee - Mountain Park Ranch",
+   "type": "Single Family",
+   "beds": 4,
+   "baths": 3,
+   "sqft": 2600,
+   "price": 725000,
+   "features": [
+    "Pool",
+    "Mountain views",
+    "Gated"
+   ],
+   "listed": "2026-10-10",
+   "summary": "Single Family in Ahwatukee - Mountain Park Ranch. Pool, Mountain views, Gated.",
+   "image": ""
+  },
+  {
+   "id": "15802-s-13th-way",
+   "title": "2 bed townhouse in Phoenix",
+   "address": "15802 S 13th Way",
+   "city": "Phoenix",
+   "state": "AZ",
+   "area": "Ahwatukee - Mountain Park Ranch",
+   "type": "Townhouse",
+   "beds": 2,
+   "baths": 2,
+   "sqft": 1240,
+   "price": 359000,
+   "features": [
+    "Gated"
+   ],
+   "listed": "2026-10-13",
+   "summary": "Townhouse in Ahwatukee - Mountain Park Ranch. Gated.",
+   "image": ""
+  }
+ ]
 }

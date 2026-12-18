@@ -1,27 +1,31 @@
-import { load, esc, money, shell, crumbs, card, lastSearch } from './common.js';
+import { load, esc, money, shell, crumbs, card, specs, lastSearch } from './common.js';
 (async () => {
-  await shell();
+  const site = await shell();
   const id = new URLSearchParams(location.search).get('id');
   const { items } = await load('items');
   const item = items.find(i => i.id === id);
   const main = document.getElementById('item');
+  const home = { label: 'Home', href: 'index.html' }, search = { label: 'Search Homes', href: 'search.html' };
   if (!item) {
-    crumbs([{ label: 'Home', href: 'index.html' }, { label: 'Browse', href: 'search.html' }, { label: 'Not found' }]);
-    main.innerHTML = `<h1>Not found</h1><p><a href="search.html">Back to all results</a></p>`;
+    crumbs([home, search, { label: 'Not found' }]);
+    main.innerHTML = `<h1>Listing not found</h1><p><a href="search.html">Back to all homes</a></p>`;
     return;
   }
-  document.title = item.title;
-  crumbs([{ label: 'Home', href: 'index.html' }, { label: 'Browse', href: 'search.html' },
-    { label: item.category, href: 'search.html?category=' + encodeURIComponent(item.category) }, { label: item.title }]);
-  const related = items.filter(i => i.id !== item.id && i.category === item.category).slice(0, 3);
+  document.title = `${item.address}, ${item.city}`;
+  const area = 'search.html?area=' + encodeURIComponent(item.area);
+  crumbs([home, search, { label: item.area, href: area }, { label: item.address }]);
+  const related = items.filter(i => i.id !== item.id && i.area === item.area).slice(0, 3);
   main.innerHTML = `
     <p><a class="back" href="${esc(lastSearch())}">← Back to results</a></p>
-    <h1>${esc(item.title)}</h1>
-    <p class="meta"><a href="search.html?category=${encodeURIComponent(item.category)}">${esc(item.category)}</a> ·
-      <a href="search.html?location=${encodeURIComponent(item.location)}">${esc(item.location)}</a></p>
-    <p class="lead">${esc(item.summary)}</p>
     <p class="price big">${money(item.price)}</p>
-    <p class="tags">${item.tags.map(t => `<a class="tag" href="search.html?tags=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</p>
-    <p><a class="button" href="contact.html?about=${encodeURIComponent(item.id)}">Ask about this</a></p>
-    ${related.length ? `<h2>More in ${esc(item.category)}</h2><div class="grid">${related.map(card).join('')}</div>` : ''}`;
+    <h1>${esc(item.address)}</h1>
+    <p class="meta">${esc(item.city)}, ${esc(item.state)} · <a href="${area}">${esc(item.area)}</a> ·
+      <a href="search.html?type=${encodeURIComponent(item.type)}">${esc(item.type)}</a></p>
+    <p class="specs big">${esc(specs(item))}</p>
+    <p class="lead">${esc(item.summary)}</p>
+    <p class="tags">${item.features.map(t => `<a class="tag" href="search.html?features=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</p>
+    <p class="actions"><a class="button" href="contact.html?about=${encodeURIComponent(item.id)}">Schedule a showing</a>
+       <a class="button secondary" href="tel:${esc(site.contact.phone)}">Call ${esc(site.contact.phone)}</a></p>
+    ${related.length ? `<h2>More homes in ${esc(item.area)}</h2><div class="grid">${related.map(card).join('')}</div>
+      <p><a href="${area}">See all in ${esc(item.area)} →</a></p>` : ''}`;
 })();

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Fernandez</title>
-  <meta name="description" content="Browse services and find the right fit with custom search filters.">
+  <title>The Dave Fernandez Team | Phoenix & Scottsdale Real Estate</title>
+  <meta name="description" content="Search Phoenix and Scottsdale homes, sell your home, and manage your rental property with The Dave Fernandez Team.">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -12,17 +12,27 @@
   <header data-header class="site-header"></header>
   <main id="main">
     <section class="hero">
-      <h1>David Fernandez</h1>
+      <h1>The Dave Fernandez Team</h1>
       <p id="tagline" class="lead"></p>
       <form class="hero-search" action="search.html" role="search">
         <label for="hq" class="sr">Search</label>
-        <input id="hq" type="search" name="q" placeholder="What are you looking for?">
-        <button>Search</button>
+        <input id="hq" type="search" name="q" placeholder="City, area, address or feature">
+        <label for="harea" class="sr">Area</label><select id="harea" name="area"></select>
+        <label for="htype" class="sr">Property type</label><select id="htype" name="type"></select>
+        <label for="hbeds" class="sr">Beds</label>
+        <select id="hbeds" name="beds"><option value="">Any beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option></select>
+        <button>Search homes</button>
       </form>
     </section>
-    <section><h2>Browse by category</h2><div id="cats" class="cats"></div></section>
-    <section><h2>Featured</h2><div id="featured" class="grid"></div>
-      <p><a class="button secondary" href="search.html">See everything →</a></p></section>
+    <section><h2>Featured areas</h2><div id="areas" class="cats"></div></section>
+    <section><h2>Newest listings</h2><div id="featured" class="grid"></div>
+      <p><a class="button secondary" href="search.html">See all homes →</a></p></section>
+    <section class="ctas">
+      <a class="cta" href="sell.html"><h3>Thinking of selling?</h3><p>Get a free home valuation with local comparables.</p></a>
+      <a class="cta" href="search.html"><h3>Looking to buy?</h3><p>Search current listings across the Valley.</p></a>
+      <a class="cta" href="contact.html?topic=alerts"><h3>Instant listing alerts</h3><p>Hear about new homes the moment they hit the market.</p></a>
+      <a class="cta" href="contact.html?topic=rental"><h3>Rental management</h3><p>Let us look after your rental property.</p></a>
+    </section>
   </main>
   <footer data-footer class="site-footer"></footer>
   <script type="module" src="assets/js/home.js"></script>

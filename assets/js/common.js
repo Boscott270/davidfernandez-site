@@ -27,7 +27,7 @@ export async function shell() {
     document.getElementById('nav').classList.toggle('open', open);
   });
   document.querySelector('[data-footer]').innerHTML = `
-    <p>&copy; ${new Date().getFullYear()} ${esc(site.name)} · <a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></p>
+    <p>&copy; ${new Date().getFullYear()} ${esc(site.name)}${site.brokerage ? ' · ' + esc(site.brokerage) : ''} · <a href="tel:${esc(site.contact.phone)}">${esc(site.contact.phone)}</a></p>
     <p class="links">${site.nav.map(n => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join(' · ')}</p>`;
   return site;
 }
@@ -45,15 +45,17 @@ export function crumbs(trail) {
 export const rememberSearch = () => sessionStorage.setItem('lastSearch', location.pathname.split('/').pop() + location.search);
 export const lastSearch = () => sessionStorage.getItem('lastSearch') || 'search.html';
 
+export const specs = i => [i.beds ? i.beds + ' bd' : '', i.baths ? i.baths + ' ba' : '', i.sqft ? i.sqft.toLocaleString() + ' sqft' : ''].filter(Boolean).join(' · ');
+const q = (k, v) => `search.html?${k}=${encodeURIComponent(v)}`;
 export function card(item) {
   return `<article class="card">
-    <div class="thumb">${item.image ? `<img src="${esc(item.image)}" alt="" loading="lazy">` : `<span>${esc(item.category)}</span>`}</div>
+    <div class="thumb">${item.image ? `<img src="${esc(item.image)}" alt="" loading="lazy">` : `<span>${esc(item.type)}</span>`}</div>
     <div class="body">
-      <p class="meta">${esc(item.category)} · ${esc(item.location)}</p>
-      <h3><a href="item.html?id=${encodeURIComponent(item.id)}">${esc(item.title)}</a></h3>
-      <p>${esc(item.summary)}</p>
-      <p class="tags">${(item.tags || []).map(t => `<a class="tag" href="search.html?tags=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</p>
       <p class="price">${money(item.price)}</p>
+      <h3><a href="item.html?id=${encodeURIComponent(item.id)}">${esc(item.address)}</a></h3>
+      <p class="meta">${esc(item.city)}, ${esc(item.state)} · <a href="${q('area', item.area)}">${esc(item.area)}</a></p>
+      <p class="specs">${esc(specs(item))}</p>
+      <p class="tags"><a class="tag" href="${q('type', item.type)}">${esc(item.type)}</a>${(item.features || []).map(t => `<a class="tag" href="${q('features', t)}">${esc(t)}</a>`).join('')}</p>
     </div>
   </article>`;
 }

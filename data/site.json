@@ -1,11 +1,17 @@
 {
-  "name": "David Fernandez",
-  "tagline": "Find exactly what you need, fast.",
-  "domain": "davidfernandez.net",
-  "contact": { "email": "hello@davidfernandez.net", "phone": "", "location": "" },
+  "name": "The Dave Fernandez Team",
+  "tagline": "Helping you buy and sell your home and manage your rental property.",
+  "domain": "davefernandez.net",
+  "brokerage": "Delex Realty",
+  "contact": { "email": "", "phone": "602-910-3002", "location": "Phoenix & Scottsdale, Arizona" },
+  "areas": [
+    "South Scottsdale", "North Scottsdale", "North Phoenix & Desert Ridge", "Arcadia - Biltmore - Central Phoenix",
+    "Cave Creek - Desert Hills", "Chandler - Gilbert - Tempe - Mesa", "Northwest Phoenix", "Ahwatukee - Mountain Park Ranch"
+  ],
   "nav": [
     { "label": "Home", "href": "index.html" },
-    { "label": "Browse", "href": "search.html" },
+    { "label": "Search Homes", "href": "search.html" },
+    { "label": "Sell", "href": "sell.html" },
     { "label": "About", "href": "about.html" },
     { "label": "Contact", "href": "contact.html" }
   ]

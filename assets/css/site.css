@@ -40,3 +40,9 @@ fieldset{border:0;padding:0;margin:.6rem 0 0}legend{font-weight:600;font-size:.9
 .empty{color:var(--muted)}.back{text-decoration:none}
 .prose{max-width:700px}.contact{display:flex;flex-direction:column;gap:.4rem}.contact label{font-weight:600;margin-top:.5rem}.contact button{margin-top:1rem;align-self:flex-start}
 .site-footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem;text-align:center;color:var(--muted);font-size:.9rem}
+.hero-search{max-width:900px;flex-wrap:wrap}.hero-search select{flex:0 1 180px;width:auto}.hero-search input{min-width:240px}
+.specs{font-size:.9rem;margin:.25rem 0}.specs.big{font-size:1.1rem}
+.card .price{margin:0 0 .25rem;font-size:1.2rem}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.ctas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.5rem}
+.cta{display:block;padding:1.25rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--fg);text-decoration:none}.cta:hover{border-color:var(--accent)}.cta h3{margin:0 0 .35rem;color:var(--accent)}.cta p{margin:0;color:var(--muted)}

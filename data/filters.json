@@ -1,18 +1,19 @@
 {
-  "_comment": "Each filter maps to a field in items.json. Add, remove or reorder filters here; the search page builds its controls from this file. Types: text, select, checkbox, range.",
+  "_comment": "Each filter maps to a field in items.json; the search page builds its controls from this file. Types: text, select, checkbox, min (pick a minimum like 3+), range (min/max numbers).",
   "filters": [
-    { "id": "q", "type": "text", "label": "Search", "placeholder": "Search by name, description or tag", "fields": ["title", "summary", "tags"] },
-    { "id": "category", "type": "select", "label": "Category", "field": "category" },
-    { "id": "location", "type": "select", "label": "Location", "field": "location" },
-    { "id": "tags", "type": "checkbox", "label": "Features", "field": "tags", "match": "all" },
-    { "id": "price", "type": "range", "label": "Price", "field": "price", "step": 25, "prefix": "$" }
+    { "id": "q", "type": "text", "label": "Search", "placeholder": "Address, area, city or feature", "fields": ["title", "address", "city", "area", "summary", "features"] },
+    { "id": "area", "type": "select", "label": "Area", "field": "area" },
+    { "id": "type", "type": "checkbox", "label": "Property type", "field": "type", "match": "any" },
+    { "id": "beds", "type": "min", "label": "Beds", "field": "beds", "options": [1, 2, 3, 4, 5, 6] },
+    { "id": "baths", "type": "min", "label": "Baths", "field": "baths", "options": [1, 1.5, 2, 2.5, 3, 4, 5] },
+    { "id": "price", "type": "range", "label": "Price", "field": "price", "step": 25000, "prefix": "$" },
+    { "id": "features", "type": "checkbox", "label": "Features", "field": "features", "match": "all" }
   ],
   "sort": [
-    { "id": "featured", "label": "Featured", "field": "featured", "dir": "desc" },
+    { "id": "newest", "label": "Newest", "field": "listed", "dir": "desc" },
     { "id": "price-asc", "label": "Price: low to high", "field": "price", "dir": "asc" },
     { "id": "price-desc", "label": "Price: high to low", "field": "price", "dir": "desc" },
-    { "id": "newest", "label": "Newest", "field": "date", "dir": "desc" },
-    { "id": "title", "label": "Name A to Z", "field": "title", "dir": "asc" }
+    { "id": "sqft", "label": "Largest", "field": "sqft", "dir": "desc" }
   ],
   "pageSize": 9
 }

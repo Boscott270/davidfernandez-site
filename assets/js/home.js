@@ -3,8 +3,10 @@ import { load, esc, shell, card } from './common.js';
   const site = await shell();
   document.getElementById('tagline').textContent = site.tagline;
   const { items } = await load('items');
-  document.getElementById('featured').innerHTML = items.filter(i => i.featured).slice(0, 3).map(card).join('');
-  const cats = [...new Set(items.map(i => i.category))].sort();
-  document.getElementById('cats').innerHTML = cats.map(c =>
-    `<a class="cat" href="search.html?category=${encodeURIComponent(c)}">${esc(c)} <small>${items.filter(i => i.category === c).length}</small></a>`).join('');
+  document.getElementById('featured').innerHTML = [...items].sort((a, b) => b.listed.localeCompare(a.listed)).slice(0, 3).map(card).join('');
+  document.getElementById('areas').innerHTML = site.areas.map(a =>
+    `<a class="cat" href="search.html?area=${encodeURIComponent(a)}">${esc(a)} <small>${items.filter(i => i.area === a).length}</small></a>`).join('');
+  const types = [...new Set(items.map(i => i.type))].sort();
+  document.getElementById('htype').innerHTML = '<option value="">Any type</option>' + types.map(t => `<option>${esc(t)}</option>`).join('');
+  document.getElementById('harea').innerHTML = '<option value="">Any area</option>' + site.areas.map(a => `<option>${esc(a)}</option>`).join('');
 })();

@@ -21,6 +21,8 @@ function buildControls() {
       <select id="${id}" name="${f.id}"><option value="">All</option>${uniq(f.field).map(v => `<option>${esc(v)}</option>`).join('')}</select>`;
     if (f.type === 'checkbox') return `<fieldset><legend>${esc(f.label)}</legend>${uniq(f.field).map(v =>
       `<label class="check"><input type="checkbox" name="${f.id}" value="${esc(v)}"> ${esc(v)}</label>`).join('')}</fieldset>`;
+    if (f.type === 'min') return `<label for="${id}">${esc(f.label)}</label>
+      <select id="${id}" name="${f.id}"><option value="">Any</option>${f.options.map(v => `<option value="${v}">${v}+</option>`).join('')}</select>`;
     if (f.type === 'range') {
       const vals = items.map(i => Number(i[f.field])), lo = Math.min(...vals), hi = Math.max(...vals);
       f.min = lo; f.max = hi;
@@ -71,6 +73,7 @@ function matches(item, p) {
       const have = [].concat(item[f.field] ?? []);
       return f.match === 'any' ? want.some(w => have.includes(w)) : want.every(w => have.includes(w));
     }
+    if (f.type === 'min') { const v = p.get(f.id); return !v || Number(item[f.field]) >= Number(v); }
     if (f.type === 'range') {
       const v = Number(item[f.field]), lo = p.get(f.id + '-min'), hi = p.get(f.id + '-max');
       return (lo === null || v >= Number(lo)) && (hi === null || v <= Number(hi));
@@ -93,7 +96,7 @@ function render() {
   const shown = list.slice((page - 1) * cfg.pageSize, page * cfg.pageSize);
 
   count.textContent = `${list.length} result${list.length === 1 ? '' : 's'}`;
-  out.innerHTML = shown.length ? shown.map(card).join('') : `<p class="empty">No matches. Try removing a filter.</p>`;
+  out.innerHTML = shown.length ? shown.map(card).join('') : `<p class="empty">No homes match. Try removing a filter.</p>`;
 
   // Active filter chips, each one a link that removes just that filter.
   const active = [];
@@ -102,7 +105,7 @@ function render() {
     const q = new URLSearchParams(p); q.delete('page');
     const rest = q.getAll(k).filter(x => x !== v); q.delete(k); rest.forEach(x => q.append(k, x));
     const f = cfg.filters.find(f => k === f.id || k.startsWith(f.id + '-'));
-    const label = f?.type === 'range' ? `${f.label} ${k.endsWith('min') ? '≥' : '≤'} ${money(v)}` : v;
+    const label = f?.type === 'range' ? `${f.label} ${k.endsWith('min') ? '≥' : '≤'} ${money(v)}` : f?.type === 'min' ? `${v}+ ${f.label.toLowerCase()}` : v;
     active.push(`<a class="chip" href="?${q}" aria-label="Remove filter ${esc(label)}">${esc(label)} ✕</a>`);
   }
   chips.innerHTML = active.join('');
@@ -111,12 +114,12 @@ function render() {
     const q = new URLSearchParams(p); n > 1 ? q.set('page', n) : q.delete('page');
     return n === page ? `<span aria-current="page">${n}</span>` : `<a href="?${q}">${n}</a>`;
   }).join('') : '';
-  document.title = (p.get('q') ? `"${p.get('q')}" · ` : '') + 'Browse';
+  document.title = (p.get('q') ? `"${p.get('q')}" · ` : '') + 'Search Homes';
 }
 
 (async () => {
   await shell();
-  crumbs([{ label: 'Home', href: 'index.html' }, { label: 'Browse' }]);
+  crumbs([{ label: 'Home', href: 'index.html' }, { label: 'Search Homes' }]);
   try {
     [cfg, { items }] = await Promise.all([load('filters'), load('items')]);
   } catch (e) { out.innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
