@@ -1,19 +1,65 @@
 {
-  "_comment": "Each filter maps to a field in items.json; the search page builds its controls from this file. Types: text, select, checkbox, min (pick a minimum like 3+), range (min/max numbers).",
-  "filters": [
-    { "id": "q", "type": "text", "label": "Search", "placeholder": "Address, area, city or feature", "fields": ["title", "address", "city", "area", "summary", "features"] },
-    { "id": "area", "type": "select", "label": "Area", "field": "area" },
-    { "id": "type", "type": "checkbox", "label": "Property type", "field": "type", "match": "any" },
-    { "id": "beds", "type": "min", "label": "Beds", "field": "beds", "options": [1, 2, 3, 4, 5, 6] },
-    { "id": "baths", "type": "min", "label": "Baths", "field": "baths", "options": [1, 1.5, 2, 2.5, 3, 4, 5] },
-    { "id": "price", "type": "range", "label": "Price", "field": "price", "step": 25000, "prefix": "$" },
-    { "id": "features", "type": "checkbox", "label": "Features", "field": "features", "match": "all" }
+  "_comment": "Search filters, grouped like the sidebar. 'field' can be a dotted path into data/listings.json (e.g. ownership.equity_pct). Types: text, select, multi, min, range, bool, school. Edit this file to add, remove or reorder filters; no code changes needed.",
+  "groups": [
+    { "label": "Location", "open": true, "filters": [
+      { "id": "q", "type": "text", "label": "Search", "placeholder": "Address, city, zip, school or keyword", "fields": ["address", "city", "zip", "area", "school_district", "remarks", "features", "style", "schools.name"] },
+      { "id": "zip", "type": "select", "label": "Zip code", "field": "zip" },
+      { "id": "city", "type": "select", "label": "City", "field": "city" },
+      { "id": "area", "type": "select", "label": "Neighborhood / area", "field": "area" },
+      { "id": "county", "type": "select", "label": "County", "field": "county" }
+    ]},
+    { "label": "Schools", "open": true, "filters": [
+      { "id": "school", "type": "school", "label": "Nearby school", "field": "schools", "ratings": [6, 7, 8, 9], "distances": [1, 2, 3, 5] },
+      { "id": "district", "type": "select", "label": "School district", "field": "school_district" }
+    ]},
+    { "label": "Budget", "open": true, "filters": [
+      { "id": "price", "type": "range", "label": "Price", "field": "price", "step": 25000, "format": "money" },
+      { "id": "hoa", "type": "range", "label": "HOA per month", "field": "hoa_monthly", "step": 25, "format": "money", "maxOnly": true },
+      { "id": "tax", "type": "range", "label": "Property tax per year", "field": "tax_annual", "step": 500, "format": "money", "maxOnly": true }
+    ]},
+    { "label": "Home", "open": true, "filters": [
+      { "id": "type", "type": "multi", "label": "Property type", "field": "type", "match": "any" },
+      { "id": "style", "type": "multi", "label": "Style", "field": "style", "match": "any" },
+      { "id": "new", "type": "bool", "label": "New construction only", "field": "new_construction" },
+      { "id": "year", "type": "range", "label": "Year built", "field": "year_built", "step": 1 },
+      { "id": "beds", "type": "min", "label": "Beds", "field": "beds", "options": [1, 2, 3, 4, 5] },
+      { "id": "baths", "type": "min", "label": "Baths", "field": "baths", "options": [1, 1.5, 2, 2.5, 3, 4] },
+      { "id": "sqft", "type": "range", "label": "Living area (sq ft)", "field": "sqft", "step": 100 },
+      { "id": "lot", "type": "range", "label": "Lot size (sq ft)", "field": "lot_sqft", "step": 1000 },
+      { "id": "stories", "type": "select", "label": "Stories", "field": "stories" },
+      { "id": "garage", "type": "min", "label": "Garage spaces", "field": "garage_spaces", "options": [1, 2, 3, 4] },
+      { "id": "features", "type": "multi", "label": "Features", "field": "features", "match": "all" }
+    ]},
+    { "label": "Listing status", "filters": [
+      { "id": "status", "type": "multi", "label": "Status", "field": "status", "match": "any" },
+      { "id": "dom", "type": "range", "label": "Days on market", "field": "days_on_market", "step": 1, "maxOnly": true }
+    ]},
+    { "label": "Commercial & land", "filters": [
+      { "id": "zoning", "type": "multi", "label": "Zoning", "field": "zoning", "match": "any" },
+      { "id": "landuse", "type": "select", "label": "County land use", "field": "land_use_code" },
+      { "id": "cap", "type": "range", "label": "Cap rate (%)", "field": "commercial.cap_rate", "step": 0.25 },
+      { "id": "noi", "type": "range", "label": "Net operating income", "field": "commercial.noi", "step": 5000, "format": "money" },
+      { "id": "clear", "type": "min", "label": "Clear height (ft)", "field": "commercial.clear_height_ft", "options": [18, 24, 28, 32] },
+      { "id": "rail", "type": "bool", "label": "Rail access", "field": "commercial.rail_access" },
+      { "id": "utilities", "type": "multi", "label": "Utilities", "field": "commercial.utilities", "match": "all" }
+    ]},
+    { "label": "Ownership & tax", "filters": [
+      { "id": "owner", "type": "multi", "label": "Owner type", "field": "ownership.owner_type", "match": "any" },
+      { "id": "equity", "type": "range", "label": "Equity (%)", "field": "ownership.equity_pct", "step": 5 },
+      { "id": "owned", "type": "range", "label": "Years owned", "field": "ownership.years_owned", "step": 1 },
+      { "id": "lien", "type": "bool", "label": "Has a tax lien", "field": "ownership.tax_lien" },
+      { "id": "absentee", "type": "bool", "label": "Absentee owner", "field": "ownership.owner_occupied", "invert": true }
+    ]}
   ],
   "sort": [
-    { "id": "newest", "label": "Newest", "field": "listed", "dir": "desc" },
-    { "id": "price-asc", "label": "Price: low to high", "field": "price", "dir": "asc" },
-    { "id": "price-desc", "label": "Price: high to low", "field": "price", "dir": "desc" },
-    { "id": "sqft", "label": "Largest", "field": "sqft", "dir": "desc" }
+    { "id": "new", "label": "Newest on market", "field": "days_on_market", "dir": "asc" },
+    { "id": "price-asc", "label": "Price, low to high", "field": "price", "dir": "asc" },
+    { "id": "price-desc", "label": "Price, high to low", "field": "price", "dir": "desc" },
+    { "id": "sqft", "label": "Largest home", "field": "sqft", "dir": "desc" },
+    { "id": "year", "label": "Newest built", "field": "year_built", "dir": "desc" },
+    { "id": "school", "label": "Best nearby school", "field": "_bestSchool", "dir": "desc" },
+    { "id": "cap", "label": "Highest cap rate", "field": "commercial.cap_rate", "dir": "desc" },
+    { "id": "equity", "label": "Highest equity", "field": "ownership.equity_pct", "dir": "desc" }
   ],
-  "pageSize": 9
+  "pageSize": 12
 }

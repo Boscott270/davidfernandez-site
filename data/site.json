@@ -1,18 +1,11 @@
 {
-  "name": "The Dave Fernandez Team",
-  "tagline": "Helping you buy and sell your home and manage your rental property.",
-  "domain": "davefernandez.net",
-  "brokerage": "Delex Realty",
-  "contact": { "email": "", "phone": "602-910-3002", "location": "Phoenix & Scottsdale, Arizona" },
-  "areas": [
-    "South Scottsdale", "North Scottsdale", "North Phoenix & Desert Ridge", "Arcadia - Biltmore - Central Phoenix",
-    "Cave Creek - Desert Hills", "Chandler - Gilbert - Tempe - Mesa", "Northwest Phoenix", "Ahwatukee - Mountain Park Ranch"
-  ],
-  "nav": [
-    { "label": "Home", "href": "index.html" },
-    { "label": "Search Homes", "href": "search.html" },
-    { "label": "Sell", "href": "sell.html" },
-    { "label": "About", "href": "about.html" },
-    { "label": "Contact", "href": "contact.html" }
-  ]
+  "name": "Dave Fernandez",
+  "title": "Dave Fernandez | Arizona Real Estate",
+  "tagline": "Find the right Arizona home, by the details that matter to you.",
+  "description": "Search Arizona homes, land and commercial property by zip code, nearby schools, budget, style, year built and more. Buy, sell or manage a rental with Dave Fernandez.",
+  "url": "https://davefernandez.net",
+  "phone": "602-910-3002",
+  "email": "",
+  "region": "Phoenix, Scottsdale and greater Arizona",
+  "serviceAreas": ["Phoenix", "Scottsdale", "Cave Creek", "Chandler", "Gilbert", "Tempe", "Mesa", "Peoria", "Glendale", "Queen Creek", "Goodyear", "Sedona", "Tucson"]
 }

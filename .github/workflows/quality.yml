@@ -1,0 +1,31 @@
+name: Site quality (Lighthouse and links)
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_pages.py
+      - name: Lighthouse (performance, accessibility, best practices, SEO)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            http://localhost/index.html
+            http://localhost/listings/az-001.html
+          configPath: ./.github/lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_pages.py
+      - name: Check for broken links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude-mail --exclude '^tel:' --exclude '^sms:' --exclude 'davefernandez\.net' --exclude 'google\.com/maps' './**/*.html'
+          fail: true
