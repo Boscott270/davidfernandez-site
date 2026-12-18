@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Fernandez</title>
+  <meta name="description" content="Browse services and find the right fit with custom search filters.">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header data-header class="site-header"></header>
+  <main id="main">
+    <section class="hero">
+      <h1>David Fernandez</h1>
+      <p id="tagline" class="lead"></p>
+      <form class="hero-search" action="search.html" role="search">
+        <label for="hq" class="sr">Search</label>
+        <input id="hq" type="search" name="q" placeholder="What are you looking for?">
+        <button>Search</button>
+      </form>
+    </section>
+    <section><h2>Browse by category</h2><div id="cats" class="cats"></div></section>
+    <section><h2>Featured</h2><div id="featured" class="grid"></div>
+      <p><a class="button secondary" href="search.html">See everything →</a></p></section>
+  </main>
+  <footer data-footer class="site-footer"></footer>
+  <script type="module" src="assets/js/home.js"></script>
+</body>
+</html>

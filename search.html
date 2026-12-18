@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse</title>
+  <meta name="description" content="Search and filter everything we offer.">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header data-header class="site-header"></header>
+  <nav data-crumbs class="crumbs" aria-label="Breadcrumb"></nav>
+  <main id="main" class="browse">
+    <aside><h1>Browse</h1><form id="filters" role="search" aria-label="Filters"></form></aside>
+    <section aria-live="polite">
+      <p id="count" class="count"></p>
+      <div id="active" class="chips"></div>
+      <div id="results" class="grid"></div>
+      <nav id="pager" class="pager" aria-label="Pages"></nav>
+    </section>
+  </main>
+  <footer data-footer class="site-footer"></footer>
+  <script type="module" src="assets/js/search.js"></script>
+</body>
+</html>

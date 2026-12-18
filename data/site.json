@@ -1,0 +1,12 @@
+{
+  "name": "David Fernandez",
+  "tagline": "Find exactly what you need, fast.",
+  "domain": "davidfernandez.net",
+  "contact": { "email": "hello@davidfernandez.net", "phone": "", "location": "" },
+  "nav": [
+    { "label": "Home", "href": "index.html" },
+    { "label": "Browse", "href": "search.html" },
+    { "label": "About", "href": "about.html" },
+    { "label": "Contact", "href": "contact.html" }
+  ]
+}

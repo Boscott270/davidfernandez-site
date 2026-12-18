@@ -1,0 +1,15 @@
+{
+  "_comment": "SAMPLE DATA. Replace with the real catalog. Every item needs a unique id; fields used by filters.json must exist on each item.",
+  "items": [
+    { "id": "consult-basic", "title": "Starter Consultation", "category": "Consulting", "location": "Remote", "price": 75, "tags": ["Online", "Same week"], "featured": true, "date": "2026-11-02", "summary": "A one hour session to scope your project and next steps.", "image": "" },
+    { "id": "consult-pro", "title": "Strategy Session", "category": "Consulting", "location": "In person", "price": 250, "tags": ["In person", "Report included"], "featured": false, "date": "2026-10-14", "summary": "Half day working session with a written plan.", "image": "" },
+    { "id": "web-landing", "title": "Landing Page Build", "category": "Web", "location": "Remote", "price": 600, "tags": ["Online", "SEO ready"], "featured": true, "date": "2026-12-01", "summary": "Single page site with forms, analytics and SEO basics.", "image": "" },
+    { "id": "web-store", "title": "Online Store Setup", "category": "Web", "location": "Remote", "price": 1500, "tags": ["Online", "SEO ready", "Report included"], "featured": true, "date": "2026-12-10", "summary": "Full storefront with products, checkout and shipping rules.", "image": "" },
+    { "id": "seo-audit", "title": "SEO Audit", "category": "Marketing", "location": "Remote", "price": 300, "tags": ["Online", "Report included"], "featured": false, "date": "2026-09-20", "summary": "Technical and content audit with a prioritized fix list.", "image": "" },
+    { "id": "backlinks", "title": "Backlink Campaign", "category": "Marketing", "location": "Remote", "price": 450, "tags": ["Online", "SEO ready"], "featured": false, "date": "2026-11-18", "summary": "Outreach to earn quality links from relevant sites.", "image": "" },
+    { "id": "photo-product", "title": "Product Photography", "category": "Media", "location": "In person", "price": 400, "tags": ["In person", "Same week"], "featured": false, "date": "2026-08-30", "summary": "Studio shots of up to 20 products, edited for web.", "image": "" },
+    { "id": "video-promo", "title": "Promo Video", "category": "Media", "location": "In person", "price": 900, "tags": ["In person"], "featured": true, "date": "2026-10-01", "summary": "60 second promo video, filmed and edited.", "image": "" },
+    { "id": "support-monthly", "title": "Monthly Site Care", "category": "Web", "location": "Remote", "price": 125, "tags": ["Online", "Same week"], "featured": false, "date": "2026-07-12", "summary": "Updates, backups, uptime checks and small edits each month.", "image": "" },
+    { "id": "email-setup", "title": "Email Marketing Setup", "category": "Marketing", "location": "Remote", "price": 350, "tags": ["Online", "Report included"], "featured": false, "date": "2026-12-05", "summary": "List, signup forms and a welcome series ready to send.", "image": "" }
+  ]
+}
