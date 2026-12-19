@@ -17,6 +17,7 @@ jobs:
             http://localhost/index.html
             http://localhost/listings/az-001.html
             http://localhost/area-guide.html
+            http://localhost/areas/phoenix.html
             http://localhost/search.html
           configPath: ./.github/lighthouserc.json
           uploadArtifacts: true

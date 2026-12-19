@@ -12,7 +12,7 @@ BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
 
-V = 8  # bump to bust browser caches after CSS/JS changes
+V = 9  # bump to bust browser caches after CSS/JS changes
 NAV = [("area-guide", "Area Guide"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("contact", "Contact")]
 ARMLS = "Listing information source: Arizona Regional Multiple Listing Service (ARMLS). All information should be verified by the recipient and none is guaranteed as accurate by ARMLS."
 
@@ -20,16 +20,16 @@ def header(p, active):
     links = "".join(f'<a href="{p}{slug}.html"{" aria-current=\"page\"" if slug == active else ""}{" class=\"pill\"" if slug == "contact" else ""}>{label}</a>' for slug, label in NAV)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-  <a class="broker" href="{p}index.html"><img src="{p}assets/img/delex-realty-red.png" alt="" width="400" height="299"><span><strong>DeLex Realty</strong><small>Dave Fernandez Team at DeLex Realty</small></span></a>
+  <a class="broker" href="{p}index.html"><img src="{p}assets/img/delex-realty-red.png" alt="DeLex Realty logo" width="400" height="299"><span><strong>DeLex Realty</strong><small>Dave Fernandez Team at DeLex Realty</small></span></a>
   <button type="button" class="menu" aria-expanded="false" aria-controls="nav" onclick="const o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('nav').classList.toggle('open',o)">Menu</button>
   <nav id="nav" aria-label="Main">{links}</nav>
 </div></header>"""
 
 def logos_footer(p):
     return f"""<section class="logos" aria-label="Affiliations">
-  <img src="{p}assets/img/delex-realty-bw.jpg" alt="DeLex Realty" width="400" height="300" loading="lazy">
-  <img src="{p}assets/img/equal-housing-opportunity.png" alt="Equal Housing Opportunity" width="300" height="321" loading="lazy">
-  <img class="invert" src="{p}assets/img/realtor-mls.png" alt="REALTOR® Multiple Listing Service" width="500" height="240" loading="lazy">
+  <img src="{p}assets/img/delex-realty-bw.jpg" alt="DeLex Realty logo" width="400" height="300" loading="lazy">
+  <img src="{p}assets/img/equal-housing-opportunity.png" alt="Equal Housing Opportunity logo" width="300" height="321" loading="lazy">
+  <img class="invert" src="{p}assets/img/realtor-mls.png" alt="REALTOR® and Multiple Listing Service (MLS) logos" width="500" height="240" loading="lazy">
 </section>
 <footer class="foot"><div class="wrap foot-grid">
   <div><strong>Dave Fernandez Team</strong><br>DeLex Realty<br>10115 E Bell Rd. #105, Scottsdale, AZ 85260</div>
@@ -143,9 +143,9 @@ AGENT_LD = {"@context": "https://schema.org", "@type": "RealEstateAgent", "name"
 
 TEAM_HERO = """<section class="team-hero">
   <div class="wrap hero-grid">
-    <figure class="frame"><img src="assets/img/dave-fernandez.jpg" alt="Dave Fernandez" width="500" height="500"><figcaption>Dave Fernandez</figcaption></figure>
+    <figure class="frame"><img src="assets/img/dave-fernandez.jpg" alt="Dave Fernandez, REALTOR® with DeLex Realty, headshot" width="500" height="500"><figcaption>Dave Fernandez</figcaption></figure>
     <div class="hero-center">
-      <h1><img class="team-logo" src="assets/img/dave-fernandez-team-logo.jpg" alt="Dave Fernandez Team" width="1200" height="347"></h1>
+      <h1><img class="team-logo" src="assets/img/dave-fernandez-team-logo.jpg" alt="Dave Fernandez Team at DeLex Realty" width="1200" height="347"></h1>
       <p class="lead">Arizona real estate. Search by zip code, schools, budget, style and more.</p>
       <form class="quick" action="search.html" role="search" aria-label="Quick search">
         <label class="sr" for="qq">Where</label><input id="qq" name="q" type="search" placeholder="City, zip, school or address">
@@ -154,59 +154,139 @@ TEAM_HERO = """<section class="team-hero">
         <button>Search</button>
       </form>
     </div>
-    <figure class="frame"><img src="assets/img/jamie-mahalek.jpg" alt="Jamie Mahalek" width="500" height="500"><figcaption>Jamie Mahalek</figcaption></figure>
+    <figure class="frame"><img src="assets/img/jamie-mahalek.jpg" alt="Jamie Jo Mahalek, REALTOR® with DeLex Realty, headshot" width="500" height="500"><figcaption>Jamie Mahalek</figcaption></figure>
   </div>
 </section>"""
 
 def render_areas():
-    """Area guide body plus its structured data, from data/areas.json."""
+    """Area guide hub (city cards) plus one NOSE-structured page per city in areas/<id>.html, from data/areas.json."""
     A = json.loads((ROOT / "data/areas.json").read_text())
+    S, B = A["_sources"], A["benchmarks"]
     fact = lambda a, k: next((v for n, v in a["facts"] if n.lower().startswith(k)), None)
     nb = lambda rows: "<dl class=\"hoods\">" + "".join(f"<dt>{e(n)}</dt><dd>{e(t)}</dd>" for n, t in rows) + "</dl>"
-    toc = "".join(f'<a href="#{a["id"]}">{e(a["name"])}</a>' for a in A["areas"])
-    secs, faqs = [], []
+    pct = lambda v, m: max(4, round(100 * v / m))
+    cdir = ROOT / "areas"; cdir.mkdir(exist_ok=True)
+    for old in cdir.glob("*.html"): old.unlink()
+    toc = "".join(f'<a href="areas/{a["id"]}.html">{e(a["name"])}</a>' for a in A["areas"])
+    cards, hub_faqs, city_urls = [], [], []
     for a in A["areas"]:
-        hoods = nb(a["neighborhoods"]) if a.get("neighborhoods") else "".join(f"<h4>{e(g)}</h4>{nb(rows)}" for g, rows in a["groups"])
-        secs.append(f"""<section class="area" id="{a['id']}" aria-labelledby="{a['id']}-h">
-  <h2 id="{a['id']}-h">Living in {e(a['name'])}, AZ</h2>
-  <p class="lead-in">{e(a['summary'])}</p>
-  <dl class="facts area-facts">{''.join(f'<div><dt>{e(n)}</dt><dd>{e(v)}</dd></div>' for n, v in a['facts'])}</dl>
-  <h3>Market snapshot</h3>
-  <p>{e(a['market'])}</p>
-  <h3>{e(a['name'])} neighborhoods</h3>
-  {hoods}
-  <h3>Why buyers choose {e(a['name'])}</h3>
-  <ul class="why">{''.join(f'<li><strong>{e(k)}:</strong> {e(v)}</li>' for k, v in a['why'])}</ul>
-  <p class="area-cta"><a class="btn" href="search.html?city={a['name'].replace(' ', '+')}">Search {e(a['name'])} homes</a> <a class="link" href="#top-guide">Back to all cities</a></p>
-</section>""")
+        st, name, url = a["stats"], a["name"], f"{BASE}/areas/{a['id']}.html"
+        city_urls.append(url)
         price = fact(a, "median home price") or fact(a, "arcadia median")
-        if price: faqs.append((f"What is the median home price in {a['name']}, AZ?", f"{price} as of 2026, based on the Dave Fernandez Team's area research. Prices vary by neighborhood and zip code."))
         sch = fact(a, "school")
-        if sch: faqs.append((f"Which school districts serve {a['name']}, AZ?", f"{sch}. Always confirm school assignment by exact address."))
-    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in faqs)
+        cards.append(f"""<article class="city-card" id="{a['id']}">
+  <h2><a href="areas/{a['id']}.html">{e(name)}, AZ</a></h2>
+  <p>{e(a['summary'])}</p>
+  <dl class="mini"><div><dt>2024 population</dt><dd>{st['pop2024']:,}</dd></div><div><dt>Growth since 2020</dt><dd>+{st['growth_pct']}%</dd></div>{f'<div><dt>Median price</dt><dd>{e(price)}</dd></div>' if price else ''}</dl>
+  <p><a class="btn" href="areas/{a['id']}.html">Read the {e(name)} guide</a></p>
+</article>""")
+        hub_faqs.append((f"How fast is {name}, AZ growing?", f"{name} grew from {st['pop2020']:,} residents in 2020 to an estimated {st['pop2024']:,} in 2024, about {st['growth_pct']}%. Source: {S['population']['label']}."))
+        # ---- city page: Needs, Outcomes, Solutions, Evidence ----
+        hoods = nb(a["neighborhoods"]) if a.get("neighborhoods") else "".join(f"<h4>{e(g)}</h4>{nb(rows)}" for g, rows in a["groups"])
+        vmax = max(st["violent_2024"], B["az_violent"], B["us_violent"]); pmax = max(st["property_2024"], B["az_property"])
+        bar = lambda label, v, m, unit="": f'<tr><th scope="row">{e(label)}</th><td>{v:,}{unit}</td><td aria-hidden="true"><span class="bar" style="width:{pct(v, m)}%"></span></td></tr>'
+        faqs = []
+        if price: faqs.append((f"What is the median home price in {name}, AZ?", f"{price} as of 2026, based on the Dave Fernandez Team's area research. Prices vary by neighborhood and zip code."))
+        if sch: faqs.append((f"Which schools serve {name}, AZ?", f"{sch}. Always confirm school assignment by exact address with the district."))
+        faqs.append((f"Is {name}, AZ growing?", f"Yes. {name} grew from {st['pop2020']:,} residents (2020 Census) to an estimated {st['pop2024']:,} in 2024, about {st['growth_pct']}%."))
+        faqs.append((f"What is the crime rate in {name}, AZ?", f"FBI data for 2024 show {st['violent_2024']} violent crimes and {st['property_2024']:,} property crimes per 100,000 residents in {name}. The Arizona rates were {B['az_violent']} and {B['az_property']:,}; the U.S. violent crime rate was {B['us_violent']}. Rates vary block by block, so check the police department's crime map for any specific address."))
+        faqs.append((f"What should buyers expect in {name}?", a["now"]))
+        buyers = [("Buying now", "You want the right home before it's gone.", a["now"], f"search.html?city={name.replace(' ', '+')}", f"See {name} homes for sale"),
+                  ("Relocating", f"You need to know how {name} works day to day before you move.", a["relocate"], "contact.html", "Plan a relocation tour"),
+                  ("Investing", "You want numbers that hold up: entry price, demand and rent potential.", a["invest"], f"search.html?city={name.replace(' ', '+')}", "Compare investment properties"),
+                  ("Researching", f"You're comparing {name} with other Valley cities and want the data first.", "Growth, crime and price figures with sources are below, and the area guide compares all nine cities side by side.", "area-guide.html", "Compare all nine cities")]
+        bcards = "".join(f"""<article class="buyer"><h3>{e(t)}</h3><p class="need"><strong>Your need:</strong> {e(need)}</p><p><strong>What to expect:</strong> {e(sol)}</p><p><a href="../{href}">{e(cta)}</a></p></article>""" for t, need, sol, href, cta in buyers)
+        body = f"""<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../area-guide.html">Area guide</a> / <span aria-current="page">{e(name)}</span></nav>
+<section class="band guide"><div class="wrap guide-wrap">
+  <p class="lead-in">{e(a['summary'])}</p>
+  <dl class="facts area-facts"><div><dt>Population (2024 est.)</dt><dd>{st['pop2024']:,}</dd></div><div><dt>Growth since 2020</dt><dd>+{st['growth_pct']}%</dd></div>{''.join(f'<div><dt>{e(n)}</dt><dd>{e(v)}</dd></div>' for n, v in a['facts'])}</dl>
+  <nav class="toc" aria-label="On this page"><a href="#needs">What buyers want</a><a href="#outcomes">What to expect</a><a href="#solutions">Your next step</a><a href="#evidence">Growth and crime data</a><a href="#questions">Questions</a></nav>
+
+  <section class="area" id="needs" aria-labelledby="needs-h"><h2 id="needs-h">What buyers want in {e(name)}</h2>
+  <ul class="why">{''.join(f'<li><strong>{e(k)}:</strong> {e(v)}</li>' for k, v in a['why'])}</ul></section>
+
+  <section class="area" id="outcomes" aria-labelledby="outcomes-h"><h2 id="outcomes-h">What to expect: the {e(name)} market</h2>
+  <p>{e(a['market'])}</p>
+  <h3>{e(name)} neighborhoods</h3>{hoods}</section>
+
+  <section class="area" id="solutions" aria-labelledby="solutions-h"><h2 id="solutions-h">Your next step, whatever kind of buyer you are</h2>
+  <div class="buyers">{bcards}</div></section>
+
+  <section class="area" id="evidence" aria-labelledby="evidence-h"><h2 id="evidence-h">{e(name)} growth and crime data</h2>
+  <h3>Population growth</h3>
+  <table class="data"><caption class="sr">{e(name)} population, 2020 and 2024</caption><thead><tr><th scope="col">Year</th><th scope="col">Residents</th></tr></thead><tbody><tr><th scope="row">2020 Census</th><td>{st['pop2020']:,}</td></tr><tr><th scope="row">2024 estimate</th><td>{st['pop2024']:,}</td></tr><tr><th scope="row">Change</th><td>+{st['pop2024'] - st['pop2020']:,} (+{st['growth_pct']}%)</td></tr></tbody></table>
+  <p class="small">Source: <a href="{S['population']['url']}">{e(S['population']['label'])}</a>.</p>
+  <h3>Reported crime, 2024 (per 100,000 residents)</h3>
+  <table class="data bars"><caption class="sr">Violent crime rate per 100,000 residents, 2024</caption><thead><tr><th scope="col">Violent crime</th><th scope="col">Rate</th><th scope="col"><span class="sr">Chart</span></th></tr></thead><tbody>{bar(name, st['violent_2024'], vmax)}{bar('Arizona', B['az_violent'], vmax)}{bar('United States', B['us_violent'], vmax)}</tbody></table>
+  <table class="data bars"><caption class="sr">Property crime rate per 100,000 residents, 2024</caption><thead><tr><th scope="col">Property crime</th><th scope="col">Rate</th><th scope="col"><span class="sr">Chart</span></th></tr></thead><tbody>{bar(name, st['property_2024'], pmax)}{bar('Arizona', B['az_property'], pmax)}</tbody></table>
+  <p class="small">Source: <a href="{S['crime']['url']}">{e(S['crime']['label'])}</a>; see also <a href="{S['crime']['alt']}">PlainCrime Arizona</a>. City-wide rates reported by police agencies; they vary by area and year. For any specific address, check the local police department's crime map. We present official figures only and do not rate neighborhoods.</p>
+  </section>
+
+  <section class="area" id="questions" aria-labelledby="questions-h"><h2 id="questions-h">{e(name)} questions</h2>
+  <div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for q, ans in faqs)}</div></section>
+
+  <p class="area-cta"><a class="btn" href="../search.html?city={name.replace(' ', '+')}">Search {e(name)} homes</a> <a class="btn ghost-btn" href="tel:+16029103002">Call 602-910-3002</a> <a class="link" href="../area-guide.html">All cities</a></p>
+  <p class="small">Updated {A['updated']}. Market figures: {e(S['market']['label'])}. Verify prices, school assignments and boundaries for any specific property.</p>
+</div></section>"""
+        title = f"Living in {name}, AZ: Homes, Growth, Crime Data and Neighborhoods | Dave Fernandez Team"
+        desc = f"{name}, AZ guide: {st['pop2024']:,} residents (+{st['growth_pct']}% since 2020), home prices, schools, neighborhoods and cited 2024 FBI crime rates, for buyers moving now, relocating or investing."
+        lds = [{"@context": "https://schema.org", "@type": "Article", "headline": f"Living in {name}, AZ", "dateModified": A["updated"], "mainEntityOfPage": url,
+                "author": {"@type": "Organization", "name": "Dave Fernandez Team, DeLex Realty"}, "publisher": {"@type": "Organization", "name": "DeLex Realty"},
+                "about": {"@type": "City", "name": name, "geo": {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]}, "containedInPlace": {"@type": "State", "name": "Arizona"}}},
+               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faqs]},
+               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Area guide", "item": BASE + "/area-guide.html"}, {"@type": "ListItem", "position": 3, "name": name}]}]
+        (cdir / f"{a['id']}.html").write_text(shell("../", "area-guide", title, desc, url, lds, f"Living in {name}, AZ", body, geo=(name, a["lat"], a["lng"])))
     body = f"""<section class="band guide" id="top-guide">
   <div class="wrap guide-wrap">
     <p class="lead-in">{e(A['intro'])}</p>
-    <nav class="toc" aria-label="Cities in this guide">{toc}</nav>
-    {''.join(secs)}
-    <section class="area" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Area guide questions</h2><div class="faq">{faq_html}</div></section>
-    <p class="small">Updated {A['updated']}. Figures come from the team's 2026 market research and public sources; verify prices, school assignments and boundaries for any specific property.</p>
+    <nav class="toc" aria-label="City guides">{toc}</nav>
+    <div class="city-cards">{''.join(cards)}</div>
+    <section class="area" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Area guide questions</h2><div class="faq">{''.join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in hub_faqs)}</div></section>
+    <p class="small">Updated {A['updated']}. Population: <a href="{S['population']['url']}">{e(S['population']['label'])}</a>. Prices: {e(S['market']['label'])}.</p>
   </div>
 </section>"""
     lds = [
-        {"@context": "https://schema.org", "@type": "Article", "headline": "Phoenix Area Guide", "dateModified": A["updated"], "about": [a["name"] + ", Arizona" for a in A["areas"]],
-         "author": {"@type": "Organization", "name": "Dave Fernandez Team, DeLex Realty"}, "publisher": {"@type": "Organization", "name": "DeLex Realty"}, "mainEntityOfPage": BASE + "/area-guide.html"},
-        {"@context": "https://schema.org", "@type": "ItemList", "name": "Phoenix-area cities", "itemListElement": [
-            {"@type": "ListItem", "position": n + 1, "url": f"{BASE}/area-guide.html#{a['id']}",
-             "item": {"@type": "City", "name": a["name"], "description": a["summary"], "geo": {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]},
-                      "containedInPlace": {"@type": "State", "name": "Arizona"}}} for n, a in enumerate(A["areas"])]},
-        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faqs]},
+        {"@context": "https://schema.org", "@type": "ItemList", "name": "Phoenix-area city guides", "itemListElement": [
+            {"@type": "ListItem", "position": n + 1, "url": city_urls[n], "name": a["name"] + ", AZ"} for n, a in enumerate(A["areas"])]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in hub_faqs]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Area guide"}]},
     ]
-    llms = "\n## Area guide\n" + "".join(f"- [{a['name']}, AZ]({BASE}/area-guide.html#{a['id']}): {a['summary']}\n" for a in A["areas"])
-    return body, lds, llms
+    llms = "\n## Area guides\n" + "".join(f"- [{a['name']}, AZ]({BASE}/areas/{a['id']}.html): {a['summary']} Population {a['stats']['pop2024']:,} (2024 est., +{a['stats']['growth_pct']}% since 2020). 2024 FBI rates per 100k: violent {a['stats']['violent_2024']}, property {a['stats']['property_2024']:,}.\n" for a in A["areas"])
+    return body, lds, llms, city_urls
 
-built = []
+def shell(p, active, title, desc, url, lds, h1, body, hero=None, scripts="", leaflet=False, geo=("Scottsdale", 33.6403, -111.8695)):
+    hero = hero or f"""<section class="page-hero"><div class="wrap"><a href="{p}index.html"><img class="team-logo small" src="{p}assets/img/dave-fernandez-team-logo.jpg" alt="Dave Fernandez Team at DeLex Realty, home" width="1200" height="347"></a><h1>{e(h1)}</h1></div></section>"""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/assets/img/dave-fernandez-team-logo.jpg"><meta property="og:image:alt" content="Dave Fernandez Team at DeLex Realty logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="US-AZ"><meta name="geo.placename" content="{e(geo[0])}, Arizona"><meta name="geo.position" content="{geo[1]};{geo[2]}"><meta name="ICBM" content="{geo[1]}, {geo[2]}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+{'<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">' if leaflet else ''}
+<link rel="stylesheet" href="{p}assets/css/site.css?v={V}">
+{''.join(f'<script type="application/ld+json">{json.dumps(ld)}</script>' for ld in lds)}
+</head>
+<body>
+{header(p, active)}
+<main id="main">
+{hero}
+{body}
+</main>
+{logos_footer(p)}
+{'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>' if leaflet else ''}
+{scripts}
+</body>
+</html>
+"""
+
+built, area_urls = [], []
 for src in sorted((ROOT / "src/pages").glob("*.html")):
     raw = src.read_text()
     meta = json.loads(re.match(r"<!--(.*?)-->", raw, re.S).group(1))
@@ -214,7 +294,7 @@ for src in sorted((ROOT / "src/pages").glob("*.html")):
     slug = meta["slug"]
     lds = [AGENT_LD] if slug in ("index", "contact", "about") else []
     if meta.get("areas"):
-        area_body, area_lds, area_llms = render_areas()
+        area_body, area_lds, area_llms, area_urls = render_areas()
         body = body.replace("<!--AREAS-->", area_body); lds += area_lds
         with open(ROOT / "llms.txt", "a") as fh: fh.write(area_llms)
     if meta.get("faq"):
@@ -224,40 +304,11 @@ for src in sorted((ROOT / "src/pages").glob("*.html")):
         lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": "Dave Fernandez Team", "url": BASE + "/",
                     "potentialAction": {"@type": "SearchAction", "target": BASE + "/search.html?q={search_term_string}", "query-input": "required name=search_term_string"}})
     url = BASE + "/" + ("" if slug == "index" else slug + ".html")
-    hero = TEAM_HERO if meta.get("hero") == "team" else f"""<section class="page-hero"><div class="wrap"><a href="index.html"><img class="team-logo small" src="assets/img/dave-fernandez-team-logo.jpg" alt="Dave Fernandez Team" width="1200" height="347"></a><h1>{e(meta['h1'])}</h1></div></section>"""
     scripts = "".join(f'<script type="module" src="assets/js/{js}?v={V}"></script>' for js in meta.get("scripts", []))
-    page_html = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(meta['title'])}</title>
-<meta name="description" content="{e(meta['description'])}">
-<link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:title" content="{e(meta['title'])}"><meta property="og:description" content="{e(meta['description'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/assets/img/dave-fernandez-team-logo.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="geo.region" content="US-AZ"><meta name="geo.placename" content="Scottsdale, Arizona"><meta name="geo.position" content="33.6403;-111.8695"><meta name="ICBM" content="33.6403, -111.8695">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
-{'<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">' if meta.get('leaflet') else ''}
-<link rel="stylesheet" href="assets/css/site.css?v={V}">
-{''.join(f'<script type="application/ld+json">{json.dumps(ld)}</script>' for ld in lds)}
-</head>
-<body>
-{header("", slug)}
-<main id="main">
-{hero}
-{body}
-</main>
-{logos_footer("")}
-{'<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>' if meta.get('leaflet') else ''}
-{scripts}
-</body>
-</html>
-"""
+    page_html = shell("", slug, meta["title"], meta["description"], url, lds, meta.get("h1", ""), body, hero=TEAM_HERO if meta.get("hero") == "team" else None, scripts=scripts, leaflet=meta.get("leaflet"))
     (ROOT / f"{slug}.html").write_text(page_html)
     built.append(slug)
 
 pages = [BASE + "/"] + [f"{BASE}/{s}.html" for s in built if s != "index"]
-(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in pages + urls[1:]) + "</urlset>\n")
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in pages + area_urls + urls[1:]) + "</urlset>\n")
 print("site pages:", ", ".join(built))
