@@ -12,7 +12,7 @@ BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
 
-V = 11  # bump to bust browser caches after CSS/JS changes
+V = 13  # bump to bust browser caches after CSS/JS changes
 NAV = [("area-guide", "Area Guide"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("reviews", "Reviews"), ("contact", "Contact")]
 ARMLS = "Listing information source: Arizona Regional Multiple Listing Service (ARMLS). All information should be verified by the recipient and none is guaranteed as accurate by ARMLS."
 
@@ -33,7 +33,7 @@ def logos_footer(p):
 </section>
 <footer class="foot"><div class="wrap foot-grid">
   <div><strong>Dave Fernandez Team</strong><br>DeLex Realty<br>10115 E Bell Rd. #105, Scottsdale, AZ 85260</div>
-  <div>Dave Fernandez <a href="tel:+16029103002">602-910-3002</a><br>Jamie Mahalek <a href="tel:+16239102418">623-910-2418</a></div>
+  <div>Dave Fernandez <a href="tel:+16024697300">602.469.7300</a><br><a href="mailto:dave@davefernandez.net">dave@davefernandez.net</a><br>Jamie Mahalek <a href="tel:+16239102418">623-910-2418</a></div>
   <nav aria-label="Footer">{" · ".join(f'<a href="{p}{slug}.html">{label}</a>' for slug, label in NAV)}<br><a href="{p}privacy.html">Privacy policy</a> · <a href="{p}accessibility.html">Accessibility</a></nav>
 </div><div class="wrap small disclosures"><p>The Dave Fernandez Team is part of DeLex Realty, 10115 E Bell Rd. #105, Scottsdale, AZ 85260. Jamie Jo Mahalek, REALTOR®, AZDRE #SA659532000. Equal Housing Opportunity.</p><p>{ARMLS}</p><p>Listings currently shown are sample data during development.</p></div></footer>"""
 
@@ -99,7 +99,7 @@ def page(i):
 {'<h2>Investment</h2><dl class="facts">' + rows([('Cap rate', f"{c['cap_rate']}%"), ('NOI per year', money(c['noi'])), ('Clear height', f"{c['clear_height_ft']} ft" if c['clear_height_ft'] else ''), ('Rail access', 'Yes' if c['rail_access'] else 'No'), ('Utilities', ', '.join(c['utilities']))]) + '</dl>' if c else ''}
 <h2>Ownership and tax</h2><dl class="facts">{rows([('Owner type', o['owner_type']), ('Owner occupied', 'Yes' if o['owner_occupied'] else 'No'), ('Estimated equity', f"{o['equity_pct']}%"), ('Tax lien', 'Yes' if o['tax_lien'] else 'No'), ('Years owned', o['years_owned'])])}</dl>
 <h2>Common questions</h2>{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in qa)}
-<p class="d-actions"><a class="btn" href="../contact.html?about={i['id']}">Ask about this property</a> <a class="btn ghost-btn" href="tel:+16029103002">Call 602-910-3002</a></p>
+<p class="d-actions"><a class="btn" href="../contact.html?about={i['id']}">Ask about this property</a> <a class="btn ghost-btn" href="tel:+16024697300">Call 602.469.7300</a></p>
 <p class="small wrap-note">{ARMLS} Sample listing during development.</p>
 </main>
 {logos_footer("../")}
@@ -133,12 +133,12 @@ print(f"{len(items)} listing pages, sitemap.xml, robots.txt, llms.txt")
 # ---------- site pages: src/pages/*.html -> *.html at the repo root ----------
 import re
 AGENT_LD = {"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Dave Fernandez Team", "url": BASE + "/",
-    "logo": BASE + "/assets/img/dave-fernandez-team-logo.jpg", "image": BASE + "/assets/img/dave-fernandez.jpg", "telephone": "+1-602-910-3002",
+    "logo": BASE + "/assets/img/dave-fernandez-team-logo.jpg", "image": BASE + "/assets/img/dave-fernandez.jpg", "telephone": "+1-602-469-7300", "email": "dave@davefernandez.net",
     "parentOrganization": {"@type": "RealEstateAgent", "name": "DeLex Realty"},
     "address": {"@type": "PostalAddress", "streetAddress": "10115 E Bell Rd. #105", "addressLocality": "Scottsdale", "addressRegion": "AZ", "postalCode": "85260", "addressCountry": "US"},
     "geo": {"@type": "GeoCoordinates", "latitude": 33.6403, "longitude": -111.8695},
     "areaServed": [c + " AZ" for c in site["serviceAreas"]],
-    "employee": [{"@type": "Person", "name": "Dave Fernandez", "jobTitle": "REALTOR", "telephone": "+1-602-910-3002", "image": BASE + "/assets/img/dave-fernandez.jpg"},
+    "employee": [{"@type": "Person", "name": "Dave Fernandez", "jobTitle": "REALTOR", "telephone": "+1-602-469-7300", "email": "dave@davefernandez.net", "image": BASE + "/assets/img/dave-fernandez.jpg"},
                  {"@type": "Person", "name": "Jamie Jo Mahalek", "jobTitle": "REALTOR", "telephone": "+1-623-910-2418", "image": BASE + "/assets/img/jamie-mahalek.jpg"}]}
 
 TEAM_HERO = """<section class="team-hero">
@@ -225,7 +225,7 @@ def render_areas():
   <section class="area" id="questions" aria-labelledby="questions-h"><h2 id="questions-h">{e(name)} questions</h2>
   <div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for q, ans in faqs)}</div></section>
 
-  <p class="area-cta"><a class="btn" href="../search.html?city={name.replace(' ', '+')}">Search {e(name)} homes</a> <a class="btn ghost-btn" href="tel:+16029103002">Call 602-910-3002</a> <a class="link" href="../area-guide.html">All cities</a></p>
+  <p class="area-cta"><a class="btn" href="../search.html?city={name.replace(' ', '+')}">Search {e(name)} homes</a> <a class="btn ghost-btn" href="tel:+16024697300">Call 602.469.7300</a> <a class="link" href="../area-guide.html">All cities</a></p>
   <p class="small">Updated {A['updated']}. Market figures: {e(S['market']['label'])}. Verify prices, school assignments and boundaries for any specific property.</p>
 </div></section>"""
         title = f"Living in {name}, AZ: Homes, Growth, Crime Data and Neighborhoods | Dave Fernandez Team"

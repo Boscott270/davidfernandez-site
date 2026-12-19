@@ -15,5 +15,5 @@ $('#contact-form').addEventListener('submit', e => {
   const body = `${d.get('message')}\n\n${d.get('name')} ${d.get('phone')} ${d.get('email')}`.trim();
   const done = $('#c-done');
   done.hidden = false;
-  done.innerHTML = `Thanks, ${esc(d.get('name'))}. Online sending is being set up, so for now <a href="mailto:JamieJoMahalek@gmail.com?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}">email this message</a>, or call Dave at 602-910-3002.`;
+  done.innerHTML = `Thanks, ${esc(d.get('name'))}. Online sending is being set up, so for now <a href="mailto:dave@davefernandez.net?cc=JamieJoMahalek@gmail.com&subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}">email this message</a>, or call Dave at 602.469.7300.`;
 });
