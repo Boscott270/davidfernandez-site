@@ -102,6 +102,10 @@
         {
           "label": "FHFA, 2026 conforming loan limits",
           "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026"
+        },
+        {
+          "label": "CFPB, Find a HUD-approved housing counselor",
+          "url": "https://www.consumerfinance.gov/find-a-housing-counselor/"
         }
       ]
     },
@@ -318,8 +322,8 @@
           "url": "https://www.consumerfinance.gov/ask-cfpb/can-i-use-a-reverse-mortgage-loan-to-buy-a-home-en-238/"
         },
         {
-          "label": "HUD, Home Equity Conversion Mortgages for seniors",
-          "url": "https://hud.gov/program_offices/housing/sfh/hecm/hecmabou"
+          "label": "CFPB, What is a reverse mortgage?",
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-reverse-mortgage-en-227/"
         },
         {
           "label": "Arizona IDA, Home Plus program summary for lenders (June 2026)",
@@ -585,6 +589,7 @@
         "Dispute in writing with the bureau and with the company that furnished the information. Send copies of your proof, not originals; CFPB has sample letters.",
         "Track the 30-day investigation. If it isn't resolved, submit a complaint to the CFPB, which forwards it to the company and asks for a response.",
         "Build positive history: on-time payments, low card balances, and rent or utility reporting through your landlord or a reporting service. Ask your lender about counting rent history.",
+        "Want hands-on help? A HUD-approved housing counselor can review your credit and budget with you and explain the homebuying process. Ask the agency about any fees.",
         "Avoid new credit applications until after closing."
       ],
       "faqs": [
@@ -610,7 +615,11 @@
         ],
         [
           "Should I pay a credit repair company?",
-          "You can file disputes and CFPB complaints yourself, for free. A company can't legally remove accurate, timely information."
+          "You can file disputes and CFPB complaints yourself, for free, using CFPB's sample letters. A company can't legally remove accurate, timely information. The Dave Fernandez Team doesn't sell credit repair; we point you to free tools and HUD-approved counselors."
+        ],
+        [
+          "Where can I get free help getting mortgage-ready?",
+          "HUD-approved housing counseling agencies help you assess your finances and learn the homebuying process. Find one through CFPB's housing counselor search."
         ]
       ],
       "sources": [
@@ -645,6 +654,14 @@
         {
           "label": "USA.gov, Dispute errors on your credit report",
           "url": "https://usa.gov/credit-report-errors"
+        },
+        {
+          "label": "CFPB, Find a HUD-approved housing counselor",
+          "url": "https://www.consumerfinance.gov/find-a-housing-counselor/"
+        },
+        {
+          "label": "CFPB, What is a HUD-approved housing counseling agency?",
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-hud-approved-housing-counselor-how-can-they-help-me-en-261/"
         }
       ]
     }
