@@ -12,7 +12,7 @@ BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
 
-V = 13  # bump to bust browser caches after CSS/JS changes
+V = 14  # bump to bust browser caches after CSS/JS changes
 NAV = [("area-guide", "Area Guide"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("reviews", "Reviews"), ("contact", "Contact")]
 ARMLS = "Listing information source: Arizona Regional Multiple Listing Service (ARMLS). All information should be verified by the recipient and none is guaranteed as accurate by ARMLS."
 
@@ -33,7 +33,7 @@ def logos_footer(p):
 </section>
 <footer class="foot"><div class="wrap foot-grid">
   <div><strong>Dave Fernandez Team</strong><br>DeLex Realty<br>10115 E Bell Rd. #105, Scottsdale, AZ 85260</div>
-  <div>Dave Fernandez <a href="tel:+16024697300">602.469.7300</a><br><a href="mailto:dave@davefernandez.net">dave@davefernandez.net</a><br>Jamie Mahalek <a href="tel:+16239102418">623-910-2418</a></div>
+  <div>Dave Fernandez <a href="tel:+16024697300">602.469.7300</a><br><a href="mailto:dave@davefernandez.net">dave@davefernandez.net</a><br>Jamie Mahalek <a href="tel:+16239102418">623-910-2418</a><br><a href="mailto:JamieJoMahalek@gmail.com">JamieJoMahalek@gmail.com</a></div>
   <nav aria-label="Footer">{" · ".join(f'<a href="{p}{slug}.html">{label}</a>' for slug, label in NAV)}<br><a href="{p}privacy.html">Privacy policy</a> · <a href="{p}accessibility.html">Accessibility</a></nav>
 </div><div class="wrap small disclosures"><p>The Dave Fernandez Team is part of DeLex Realty, 10115 E Bell Rd. #105, Scottsdale, AZ 85260. Jamie Jo Mahalek, REALTOR®, AZDRE #SA659532000. Equal Housing Opportunity.</p><p>{ARMLS}</p><p>Listings currently shown are sample data during development.</p></div></footer>"""
 
@@ -139,11 +139,11 @@ AGENT_LD = {"@context": "https://schema.org", "@type": "RealEstateAgent", "name"
     "geo": {"@type": "GeoCoordinates", "latitude": 33.6403, "longitude": -111.8695},
     "areaServed": [c + " AZ" for c in site["serviceAreas"]],
     "employee": [{"@type": "Person", "name": "Dave Fernandez", "jobTitle": "REALTOR", "telephone": "+1-602-469-7300", "email": "dave@davefernandez.net", "image": BASE + "/assets/img/dave-fernandez.jpg"},
-                 {"@type": "Person", "name": "Jamie Jo Mahalek", "jobTitle": "REALTOR", "telephone": "+1-623-910-2418", "image": BASE + "/assets/img/jamie-mahalek.jpg"}]}
+                 {"@type": "Person", "name": "Jamie Jo Mahalek", "jobTitle": "REALTOR", "telephone": "+1-623-910-2418", "email": "JamieJoMahalek@gmail.com", "image": BASE + "/assets/img/jamie-mahalek.jpg"}]}
 
 TEAM_HERO = """<section class="team-hero">
   <div class="wrap hero-grid">
-    <figure class="frame"><img src="assets/img/dave-fernandez.jpg" alt="Dave Fernandez, REALTOR® with DeLex Realty, headshot" width="500" height="500"><figcaption>Dave Fernandez</figcaption></figure>
+    <figure class="frame"><a class="photo-link" href="dave-fernandez.html" aria-label="Contact Dave Fernandez"><img src="assets/img/dave-fernandez.jpg" alt="Dave Fernandez, REALTOR® with DeLex Realty, headshot" width="500" height="500"></a><figcaption><a href="dave-fernandez.html">Dave Fernandez</a></figcaption></figure>
     <div class="hero-center">
       <h1><img class="team-logo" src="assets/img/dave-fernandez-team-logo.jpg" alt="Dave Fernandez Team at DeLex Realty" width="1200" height="347"></h1>
       <p class="lead">Arizona real estate. Search by zip code, schools, budget, style and more.</p>
@@ -154,7 +154,7 @@ TEAM_HERO = """<section class="team-hero">
         <button>Search</button>
       </form>
     </div>
-    <figure class="frame"><img src="assets/img/jamie-mahalek.jpg" alt="Jamie Jo Mahalek, REALTOR® with DeLex Realty, headshot" width="500" height="500"><figcaption>Jamie Mahalek</figcaption></figure>
+    <figure class="frame"><a class="photo-link" href="jamie-mahalek.html" aria-label="Contact Jamie Mahalek"><img src="assets/img/jamie-mahalek.jpg" alt="Jamie Jo Mahalek, REALTOR® with DeLex Realty, headshot" width="500" height="500"></a><figcaption><a href="jamie-mahalek.html">Jamie Mahalek</a></figcaption></figure>
   </div>
 </section>"""
 
@@ -254,16 +254,78 @@ def render_areas():
     llms = "\n## Area guides\n" + "".join(f"- [{a['name']}, AZ]({BASE}/areas/{a['id']}.html): {a['summary']} Population {a['stats']['pop2024']:,} (2024 est., +{a['stats']['growth_pct']}% since 2020). 2024 FBI rates per 100k: violent {a['stats']['violent_2024']}, property {a['stats']['property_2024']:,}.\n" for a in A["areas"])
     return body, lds, llms, city_urls
 
+REVIEWS = json.loads((ROOT / "data/reviews.json").read_text())
+star = lambda n: f'<span class="stars" role="img" aria-label="{n} out of 5 stars">' + "★" * n + "☆" * (5 - n) + "</span>"
+
+def review_items(rs):
+    paras = lambda t: "".join(f"<p>{e(x)}</p>" for x in t.split("\n") if x.strip()) or "<p><em>Rated 5 stars on Google (rating only, no written review).</em></p>"
+    return "".join(f"""<li class="review"><p class="who"><strong>{e(r['name'])}</strong> {star(r['stars'])}</p><blockquote>{paras(r['text'])}</blockquote><p class="small">Google review, {r['year']}</p></li>""" for r in rs)
+
+def review_ld(rs):
+    return [{"@type": "Review", "author": {"@type": "Person", "name": r["name"]}, "reviewRating": {"@type": "Rating", "ratingValue": r["stars"], "bestRating": 5}, "reviewBody": r["text"]} for r in rs if r["text"]]
+
 def render_reviews():
-    R = json.loads((ROOT / "data/reviews.json").read_text())
-    star = lambda n: f'<span class="stars" role="img" aria-label="{n} out of 5 stars">' + "★" * n + "☆" * (5 - n) + "</span>"
-    cards = "".join(f"""<li class="review"><p class="who"><strong>{e(r['name'])}</strong> {star(r['stars'])}</p><p>{e(r['summary']) if r['summary'] else '<em>Rated 5 stars on Google (rating only, no written review).</em>'}</p><p class="small">Google review, {r['year']}</p></li>""" for r in R["reviews"])
+    R = REVIEWS
     return f"""<section class="band"><div class="wrap">
   <div class="review-head"><p class="score">{R['rating']:.1f}</p><div>{star(round(R['rating']))}<p><strong>{R['count']} Google reviews</strong> for {e(R['place'])}</p></div>
-  <p class="review-ctas"><a class="btn" href="{R['url']}" rel="noopener">Read all reviews on Google</a> <a class="btn ghost-btn" href="{R['url']}" rel="noopener">Leave a review</a></p></div>
-  <ul class="reviews">{cards}</ul>
-  <p class="small">Reviewer names, star ratings and years as shown on the DeLex Realty, Dave Fernandez Google Business Profile, checked {R['checked']}. Each summary is a short description of the review written by the team, not the reviewer's own words. Read every review in full on <a href="{R['url']}" rel="noopener">Google</a>.</p>
+  <p class="review-ctas"><a class="btn" href="{R['url']}" rel="noopener">See reviews on Google</a> <a class="btn ghost-btn" href="{R['url']}" rel="noopener">Leave a review</a></p></div>
+  <ul class="reviews">{review_items(R['reviews'])}</ul>
+  <p class="small">Reviews appear word for word, with permission, as posted on the DeLex Realty, Dave Fernandez Google Business Profile. Names, ratings and years as shown on Google, checked {R['checked']}.</p>
 </div></section>"""
+
+PEOPLE = [
+    {"slug": "dave-fernandez", "name": "Dave Fernandez", "short": "Dave", "img": "dave-fernandez.jpg", "title": "REALTOR®, DeLex Realty",
+     "tel": "+16024697300", "phone": "602.469.7300", "email": "dave@davefernandez.net", "license": "",
+     "bio": ["Dave Fernandez leads the Dave Fernandez Team at DeLex Realty in Scottsdale. He helps clients buy and sell homes, land and investment property across the Phoenix area, and the team also manages rental property.",
+             "Clients often mention his market knowledge, his eye for construction and repair issues during showings, and how he handles negotiation and closing details for buyers and sellers, including clients moving from out of state."],
+     "match": lambda t: "Dave" in t or "David" in t},
+    {"slug": "jamie-mahalek", "name": "Jamie Jo Mahalek", "short": "Jamie", "img": "jamie-mahalek.jpg", "title": "REALTOR®, DeLex Realty", "license": "AZDRE #SA659532000",
+     "tel": "+16239102418", "phone": "623-910-2418", "email": "JamieJoMahalek@gmail.com",
+     "bio": ["Jamie Jo Mahalek is a REALTOR® with DeLex Realty (AZDRE #SA659532000) and works alongside Dave Fernandez on the Dave Fernandez Team in Scottsdale.",
+             "Jamie keeps transactions on track from first showing to closing, and clients regularly mention her responsiveness and support through every step."],
+     "match": lambda t: "Jamie" in t},
+]
+
+def person_page(x):
+    rs = [r for r in REVIEWS["reviews"] if x["match"](r["text"])]
+    show = rs if x["short"] == "Jamie" else rs[:8]
+    url = f"{BASE}/{x['slug']}.html"
+    email_html = x["email"].replace("@", "<wbr>@")
+    body = f"""<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="contact.html">Contact</a> / <span aria-current="page">{e(x['name'])}</span></nav>
+<section class="band"><div class="wrap two agent">
+  <div>
+    <figure class="person agent-photo"><img src="assets/img/{x['img']}" alt="{e(x['name'])}, REALTOR® with DeLex Realty, headshot" width="500" height="500"><figcaption><strong>{e(x['name'])}</strong><span>{e(x['title'])}{' · ' + e(x['license']) if x['license'] else ''}</span><a href="tel:{x['tel']}">{x['phone']}</a><a href="mailto:{x['email']}">{email_html}</a></figcaption></figure>
+    <p class="d-actions"><a class="btn" href="tel:{x['tel']}">Call {e(x['short'])}</a> <a class="btn ghost-btn" href="sms:{x['tel']}">Text {e(x['short'])}</a> <a class="btn ghost-btn" href="mailto:{x['email']}">Email {e(x['short'])}</a></p>
+  </div>
+  <div>
+    <h2>About {e(x['short'])}</h2>
+    {''.join(f'<p>{e(t)}</p>' for t in x['bio'])}
+    <h2>Send {e(x['short'])} a message</h2>
+    <form id="contact-form" class="contact" data-to="{x['email']}" data-call="{e(x['short'])} at {x['phone']}">
+      <label for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name">
+      <label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel">
+      <label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email">
+      <label for="c-msg">How can {e(x['short'])} help?</label><textarea id="c-msg" name="message" rows="5" required></textarea>
+      <label class="check"><input type="checkbox" id="c-optin" name="optin" value="yes"> Send me new listings and market updates by email. You can unsubscribe any time.</label>
+      <p class="small">We use what you send only to answer your request. Your message goes to {e(x['short'])} and may be stored in our email and contact tools. See our <a href="privacy.html">privacy policy</a>.</p>
+      <button class="btn">Send</button>
+      <p id="c-done" class="done" hidden></p>
+    </form>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>What clients say about {e(x['short'])}</h2>
+  <ul class="reviews">{review_items(show)}</ul>
+  <p><a class="btn ghost-btn" href="reviews.html">Read all {REVIEWS['count']} reviews</a></p>
+</div></section>"""
+    ld = [{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": x["name"], "url": url, "image": f"{BASE}/assets/img/{x['img']}", "telephone": x["tel"].replace("+1", "+1-", 1), "email": x["email"],
+           "worksFor": {"@type": "RealEstateAgent", "name": "DeLex Realty", "address": {"@type": "PostalAddress", "streetAddress": "10115 E Bell Rd. #105", "addressLocality": "Scottsdale", "addressRegion": "AZ", "postalCode": "85260", "addressCountry": "US"}},
+           "review": review_ld(show)},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": BASE + "/contact.html"}, {"@type": "ListItem", "position": 3, "name": x["name"]}]}]
+    title = f"{x['name']}, REALTOR® | Contact | Dave Fernandez Team, DeLex Realty"
+    desc = f"Contact {x['name']} of the Dave Fernandez Team at DeLex Realty, Scottsdale AZ. Call {x['phone']} or email {x['email']}."
+    (ROOT / f"{x['slug']}.html").write_text(shell("", "contact", title, desc, url, ld, x["name"], body, scripts=f'<script type="module" src="assets/js/contact.js?v={V}"></script>'))
+    return url
 
 def shell(p, active, title, desc, url, lds, h1, body, hero=None, scripts="", leaflet=False, geo=("Scottsdale", 33.6403, -111.8695)):
     hero = hero or f"""<section class="page-hero"><div class="wrap"><a href="{p}index.html"><img class="team-logo small" src="{p}assets/img/dave-fernandez-team-logo.jpg" alt="Dave Fernandez Team at DeLex Realty, home" width="1200" height="347"></a><h1>{e(h1)}</h1></div></section>"""
@@ -308,7 +370,9 @@ for src in sorted((ROOT / "src/pages").glob("*.html")):
         area_body, area_lds, area_llms, area_urls = render_areas()
         body = body.replace("<!--AREAS-->", area_body); lds += area_lds
         with open(ROOT / "llms.txt", "a") as fh: fh.write(area_llms)
-    if meta.get("reviews"): body = body.replace("<!--REVIEWS-->", render_reviews())
+    if meta.get("reviews"):
+        body = body.replace("<!--REVIEWS-->", render_reviews())
+        lds.append({"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Dave Fernandez Team, DeLex Realty", "url": BASE + "/", "telephone": "+1-602-469-7300", "review": review_ld(REVIEWS["reviews"])})
     if meta.get("faq"):
         qa = re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body)
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in qa]})
@@ -321,6 +385,7 @@ for src in sorted((ROOT / "src/pages").glob("*.html")):
     (ROOT / f"{slug}.html").write_text(page_html)
     built.append(slug)
 
-pages = [BASE + "/"] + [f"{BASE}/{s}.html" for s in built if s != "index"]
+people_urls = [person_page(x) for x in PEOPLE]
+pages = [BASE + "/"] + [f"{BASE}/{s}.html" for s in built if s != "index"] + people_urls
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in pages + area_urls + urls[1:]) + "</urlset>\n")
 print("site pages:", ", ".join(built))
