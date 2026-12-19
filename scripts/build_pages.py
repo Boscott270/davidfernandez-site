@@ -12,7 +12,7 @@ BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
 
-V = 14  # bump to bust browser caches after CSS/JS changes
+V = 15  # bump to bust browser caches after CSS/JS changes
 NAV = [("area-guide", "Area Guide"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("reviews", "Reviews"), ("contact", "Contact")]
 ARMLS = "Listing information source: Arizona Regional Multiple Listing Service (ARMLS). All information should be verified by the recipient and none is guaranteed as accurate by ARMLS."
 
@@ -167,7 +167,8 @@ def render_areas():
     pct = lambda v, m: max(4, round(100 * v / m))
     cdir = ROOT / "areas"; cdir.mkdir(exist_ok=True)
     for old in cdir.glob("*.html"): old.unlink()
-    toc = "".join(f'<a href="areas/{a["id"]}.html">{e(a["name"])}</a>' for a in A["areas"])
+    chip_order = [a for a in A["areas"] if a["id"] not in ("surprise", "phoenix")] + [a for a in A["areas"] if a["id"] == "phoenix"] + [a for a in A["areas"] if a["id"] == "surprise"]
+    toc = "".join(f'<a href="areas/{a["id"]}.html">{e(a["name"])}</a>' for a in chip_order)
     cards, hub_faqs, city_urls = [], [], []
     for a in A["areas"]:
         st, name, url = a["stats"], a["name"], f"{BASE}/areas/{a['id']}.html"
