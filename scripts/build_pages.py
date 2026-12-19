@@ -12,8 +12,8 @@ BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
 
-V = 7  # bump to bust browser caches after CSS/JS changes
-NAV = [("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("contact", "Contact")]
+V = 8  # bump to bust browser caches after CSS/JS changes
+NAV = [("area-guide", "Area Guide"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("contact", "Contact")]
 ARMLS = "Listing information source: Arizona Regional Multiple Listing Service (ARMLS). All information should be verified by the recipient and none is guaranteed as accurate by ARMLS."
 
 def header(p, active):
@@ -158,13 +158,65 @@ TEAM_HERO = """<section class="team-hero">
   </div>
 </section>"""
 
+def render_areas():
+    """Area guide body plus its structured data, from data/areas.json."""
+    A = json.loads((ROOT / "data/areas.json").read_text())
+    fact = lambda a, k: next((v for n, v in a["facts"] if n.lower().startswith(k)), None)
+    nb = lambda rows: "<dl class=\"hoods\">" + "".join(f"<dt>{e(n)}</dt><dd>{e(t)}</dd>" for n, t in rows) + "</dl>"
+    toc = "".join(f'<a href="#{a["id"]}">{e(a["name"])}</a>' for a in A["areas"])
+    secs, faqs = [], []
+    for a in A["areas"]:
+        hoods = nb(a["neighborhoods"]) if a.get("neighborhoods") else "".join(f"<h4>{e(g)}</h4>{nb(rows)}" for g, rows in a["groups"])
+        secs.append(f"""<section class="area" id="{a['id']}" aria-labelledby="{a['id']}-h">
+  <h2 id="{a['id']}-h">Living in {e(a['name'])}, AZ</h2>
+  <p class="lead-in">{e(a['summary'])}</p>
+  <dl class="facts area-facts">{''.join(f'<div><dt>{e(n)}</dt><dd>{e(v)}</dd></div>' for n, v in a['facts'])}</dl>
+  <h3>Market snapshot</h3>
+  <p>{e(a['market'])}</p>
+  <h3>{e(a['name'])} neighborhoods</h3>
+  {hoods}
+  <h3>Why buyers choose {e(a['name'])}</h3>
+  <ul class="why">{''.join(f'<li><strong>{e(k)}:</strong> {e(v)}</li>' for k, v in a['why'])}</ul>
+  <p class="area-cta"><a class="btn" href="search.html?city={a['name'].replace(' ', '+')}">Search {e(a['name'])} homes</a> <a class="link" href="#top-guide">Back to all cities</a></p>
+</section>""")
+        price = fact(a, "median home price") or fact(a, "arcadia median")
+        if price: faqs.append((f"What is the median home price in {a['name']}, AZ?", f"{price} as of 2026, based on the Dave Fernandez Team's area research. Prices vary by neighborhood and zip code."))
+        sch = fact(a, "school")
+        if sch: faqs.append((f"Which school districts serve {a['name']}, AZ?", f"{sch}. Always confirm school assignment by exact address."))
+    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in faqs)
+    body = f"""<section class="band guide" id="top-guide">
+  <div class="wrap guide-wrap">
+    <p class="lead-in">{e(A['intro'])}</p>
+    <nav class="toc" aria-label="Cities in this guide">{toc}</nav>
+    {''.join(secs)}
+    <section class="area" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Area guide questions</h2><div class="faq">{faq_html}</div></section>
+    <p class="small">Updated {A['updated']}. Figures come from the team's 2026 market research and public sources; verify prices, school assignments and boundaries for any specific property.</p>
+  </div>
+</section>"""
+    lds = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": "Phoenix Area Guide", "dateModified": A["updated"], "about": [a["name"] + ", Arizona" for a in A["areas"]],
+         "author": {"@type": "Organization", "name": "Dave Fernandez Team, DeLex Realty"}, "publisher": {"@type": "Organization", "name": "DeLex Realty"}, "mainEntityOfPage": BASE + "/area-guide.html"},
+        {"@context": "https://schema.org", "@type": "ItemList", "name": "Phoenix-area cities", "itemListElement": [
+            {"@type": "ListItem", "position": n + 1, "url": f"{BASE}/area-guide.html#{a['id']}",
+             "item": {"@type": "City", "name": a["name"], "description": a["summary"], "geo": {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]},
+                      "containedInPlace": {"@type": "State", "name": "Arizona"}}} for n, a in enumerate(A["areas"])]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faqs]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Area guide"}]},
+    ]
+    llms = "\n## Area guide\n" + "".join(f"- [{a['name']}, AZ]({BASE}/area-guide.html#{a['id']}): {a['summary']}\n" for a in A["areas"])
+    return body, lds, llms
+
 built = []
 for src in sorted((ROOT / "src/pages").glob("*.html")):
     raw = src.read_text()
     meta = json.loads(re.match(r"<!--(.*?)-->", raw, re.S).group(1))
     body = raw[raw.index("-->") + 3:].strip()
     slug = meta["slug"]
-    lds = [AGENT_LD] if slug in ("index", "contact") else []
+    lds = [AGENT_LD] if slug in ("index", "contact", "about") else []
+    if meta.get("areas"):
+        area_body, area_lds, area_llms = render_areas()
+        body = body.replace("<!--AREAS-->", area_body); lds += area_lds
+        with open(ROOT / "llms.txt", "a") as fh: fh.write(area_llms)
     if meta.get("faq"):
         qa = re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body)
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in qa]})

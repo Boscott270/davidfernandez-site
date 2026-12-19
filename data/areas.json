@@ -1,0 +1,134 @@
+{
+  "_comment": "Area guide content. Rendered into area-guide.html by scripts/build_pages.py. Figures are from the team's previous area guide (2026); re-verify before relying on them. Fair housing: describe places with objective facts only, never who a place is 'for'.",
+  "updated": "2026-12-19",
+  "intro": "Nine Valley cities, one page. Each guide covers prices, school districts, commute routes and the neighborhoods buyers ask about most, so you can compare the Phoenix metro city by city.",
+  "areas": [
+    {
+      "id": "scottsdale", "name": "Scottsdale", "lat": 33.4942, "lng": -111.9261,
+      "summary": "Scottsdale is known for desert golf, resorts, the McDowell Sonoran Preserve and a walkable Old Town. It runs about 31 miles north to south along the east side of the metro, from Old Town up to the Pinnacle Peak and Cave Creek corridor.",
+      "facts": [["Population", "About 245,000"], ["Median home price", "$830,000 to $975,000 by zip; North Scottsdale near $1.3M"], ["Condos and townhomes", "Mostly $450,000 to $600,000"], ["School district", "Scottsdale Unified (all 29 schools rated A or B in 2024)"], ["Median household income", "$110,886"]],
+      "market": "Prices vary widely by zip code. North Scottsdale's median sale price reached $1.3M over a recent three-month stretch, up 18% from a year earlier. About 73% of active listings take at least one price cut before going under contract, which gives buyers more room to negotiate, though move-in-ready homes in high-demand zips still sell fast.",
+      "neighborhoods": [
+        ["Old Town (85251)", "The most walkable part of Scottsdale, with restaurants, galleries and nightlife within a few blocks."],
+        ["McCormick Ranch", "One of Arizona's largest planned communities, with lakes, mature trees and the Indian Bend Wash Greenbelt running through it."],
+        ["Gainey Ranch", "Gated, resort-style living with lakes and golf, close to Fashion Square and the resort corridor."],
+        ["DC Ranch", "An 8,000-acre master-planned community at the base of the McDowell Mountains. Homes range from Market Street condos near $600,000 to Silverleaf estates above $10M."],
+        ["Troon", "A quiet master-planned community with desert and mountain views, farther from shopping and about 45 minutes from Sky Harbor."],
+        ["Grayhawk", "A North Scottsdale master-planned community with golf courses and parks."],
+        ["Silverleaf and Desert Mountain", "Scottsdale's most exclusive gated enclaves, with large lots, privacy and private golf."],
+        ["South Scottsdale", "The most accessible prices in Scottsdale, close to Old Town, Tempe and Loop 202."]
+      ],
+      "why": [["Lifestyle", "Golf, resorts, McDowell Sonoran Preserve trails, dining"], ["Schools", "Scottsdale Unified plus charters such as BASIS Scottsdale and Great Hearts Scottsdale Prep"], ["Jobs", "Scottsdale Airpark, Mayo Clinic and HonorHealth"], ["Range", "From Old Town condos to North Scottsdale estates"]]
+    },
+    {
+      "id": "chandler", "name": "Chandler", "lat": 33.3062, "lng": -111.8413,
+      "summary": "Chandler is an East Valley tech hub of more than 285,000 people, anchored by Intel's Ocotillo campus and employers such as Wells Fargo, PayPal, Microchip Technology and Northrop Grumman. Loops 101 and 202 connect it to Phoenix, Tempe and Scottsdale.",
+      "facts": [["Population", "285,000+"], ["Median home price", "About $558,000 (up about 3% year over year)"], ["Price range", "Low $400,000s in North Chandler to $1.5M+ in South Chandler"], ["School district", "Chandler Unified (91% of schools rated A or B)"], ["Freeways", "Loop 101, Loop 202"]],
+      "market": "Inventory is looser than in 2021 and 2022, so buyers have more room to negotiate. Homes in high-demand school zones still sell in 30 to 45 days.",
+      "neighborhoods": [
+        ["Downtown Chandler", "About half a square mile with 45+ bars and restaurants, Dr. A.J. Chandler Park and the yearly Ostrich Festival. Mostly condos and lofts."],
+        ["Ocotillo", "Lakefront community in South Chandler with three championship golf courses; some waterfront homes have private boat docks."],
+        ["Fulton Ranch", "Guard-gated golf community with mountain views and many private pools."],
+        ["Clemente Ranch", "An established 55+ community near Chandler Fashion Center and major medical centers."],
+        ["Sun Groves", "Spanish Revival-style homes, mountain views and Quail Run Park."],
+        ["West Chandler", "Lower price points, many parks and Chandler Fashion Center nearby."],
+        ["North Chandler", "Ranch-style homes, Espee Park and the city's most accessible prices."],
+        ["Tumbleweed Park area", "Built around the 62-acre Tumbleweed Park."],
+        ["The Islands", "A waterfront community where residents kayak or boat from their backyards; the HOA hosts boat parades and lakeside concerts."]
+      ],
+      "why": [["Jobs", "Intel, PayPal, Microchip, Northrop Grumman, Wells Fargo"], ["Schools", "Chandler Unified, including Hamilton High, Perry High and Mandarin dual immersion"], ["Recreation", "Golf, lakes, 60+ parks, downtown events"], ["Commute", "Loop 101 and 202 access"]]
+    },
+    {
+      "id": "gilbert", "name": "Gilbert", "lat": 33.3528, "lng": -111.7890,
+      "summary": "Gilbert is an East Valley town of nearly 294,000 with A-rated schools and some of the metro's most recognized master-planned communities, from walkable Agritopia to lakefront Val Vista Lakes.",
+      "facts": [["Population", "Nearly 294,000"], ["Median home price", "$570,000 to $600,000"], ["High end", "Agritopia homes can list above $1M"], ["Schools", "Gilbert Public Schools and Higley Unified; district performance rated A"], ["Freeways", "Loop 202, US-60"]],
+      "market": "Prices vary a lot by neighborhood. Walkable, high-demand pockets like Agritopia sit well above the median, while established master-planned communities offer lower entry points.",
+      "neighborhoods": [
+        ["Agritopia", "Gilbert's most walkable neighborhood, built around a working farm with Joe's Farm Grill, Barnone and the Epicenter. Historically its fastest-appreciating area, about 6% a year."],
+        ["Morrison Ranch", "Grass, lakes and mature trees, with century-old grain silos as its landmark."],
+        ["Power Ranch", "An established master-planned community with parks and community amenities."],
+        ["Val Vista Lakes", "900 acres around four lakes, with a community center, tennis, a lagoon and a sandy beach. Served by Gilbert High School."],
+        ["Seville and Layton Lakes", "Master-planned communities with golf, lake access and resort-style amenities."]
+      ],
+      "why": [["Schools", "A-rated district performance"], ["Variety", "Farm-to-table Agritopia to lakefront Val Vista Lakes"], ["Commute", "Loop 202 and US-60"]]
+    },
+    {
+      "id": "tempe", "name": "Tempe", "lat": 33.4255, "lng": -111.9400,
+      "summary": "Tempe combines Arizona State University, a large corporate campus, light rail and streetcar, and an urban downtown on Tempe Town Lake. It works as four distinct submarkets.",
+      "facts": [["Downtown / ASU (85281)", "$465,000 to $675,000; about $380 per sq ft near Mill Ave"], ["South Tempe (85284)", "Median about $700,000"], ["Schools", "Kyrene K-8, Tempe Union, Tempe Elementary"], ["Transit", "Valley Metro light rail, Tempe Streetcar"], ["Airport", "Minutes from Sky Harbor"]],
+      "market": "South Tempe's higher prices come mostly from its school district and distance from the ASU core. Downtown has the highest price per square foot, with strong rental demand from ASU.",
+      "neighborhoods": [
+        ["Downtown / Mill Ave / Tempe Town Lake", "Arizona's most walkable urban core, dense with condos and townhomes."],
+        ["South Tempe (85284)", "Warner Ranch, Corona del Sol Estates and Tally Ho Farms, served by A-rated Kyrene schools and Corona del Sol High."],
+        ["The Lakes (85283)", "Private HOA waterfront amenities."],
+        ["Central Tempe (85282)", "Established and central, priced between the ASU core and South Tempe."]
+      ],
+      "why": [["Transit", "Light rail, streetcar, walkable downtown"], ["Jobs", "ASU and major corporate campuses"], ["Location", "Between Phoenix, Scottsdale and Chandler"]]
+    },
+    {
+      "id": "mesa", "name": "Mesa", "lat": 33.4152, "lng": -111.8315,
+      "summary": "Mesa is Arizona's third-largest city, with 504,000+ residents, and offers everything from downtown light-rail living to golf communities and new master-planned suburbs.",
+      "facts": [["Population", "504,000+"], ["Median home price", "About $495,000"], ["Days on market", "About 62"], ["Price range", "Downtown condos under $250,000 to Las Sendas homes above $1.5M"], ["Schools", "Mesa Public Schools (rated B, the state's largest district); parts of east Mesa are in A-rated Gilbert and Higley districts"]],
+      "market": "Mesa is one of the East Valley's most attainable markets. School district boundaries vary inside the city, so verify by exact address.",
+      "neighborhoods": [
+        ["Eastmark", "A fast-growing master-planned community built around tech employment."],
+        ["Las Sendas", "Northeast Mesa golf community with custom homes, mountain views and desert trails."],
+        ["Alta Mesa", "A golf-course community with homes from single family to luxury."],
+        ["Downtown Mesa", "Restaurants, Mesa Arts Center, museums and light rail, with ongoing redevelopment."],
+        ["West Mesa", "Home to Mesa Community College; popular with investors and value buyers."]
+      ],
+      "why": [["Value", "Lower prices than much of the East Valley"], ["Recreation", "Usery Mountain, Salt River, spring training"], ["Transit", "Light rail and freeway access"]]
+    },
+    {
+      "id": "glendale", "name": "Glendale", "lat": 33.5387, "lng": -112.1860,
+      "summary": "Glendale pairs pro sports and entertainment, home of the Arizona Cardinals and the Fiesta Bowl, with historic neighborhoods and some of the metro's widest range of prices.",
+      "facts": [["Median home price", "Roughly the low $300,000s to high $600,000s by area"], ["Higher-priced zip", "85310"], ["Venues", "State Farm Stadium, Desert Diamond Arena, Westgate"], ["Freeways", "Loop 101, I-17"]],
+      "market": "Glendale is several markets in one and generally costs less than Scottsdale or the East Valley for comparable homes.",
+      "neighborhoods": [
+        ["Arrowhead Ranch / Arrowhead Lakes", "Lakes and golf near Arrowhead Towne Center, with Loop 101 access."],
+        ["Westgate", "The sports and entertainment district, with newer mixed-use development."],
+        ["Old Town Glendale / Catlin Court", "A walkable historic district around 58th Ave and Glendale Ave, with antique shops and local restaurants."],
+        ["Thunderbird and North Foothills", "Desert trails and hillside view lots."]
+      ],
+      "why": [["Value", "More house for the money than Scottsdale or the East Valley"], ["Entertainment", "Pro sports and concerts at Westgate"], ["Character", "Historic downtown plus newer suburbs"]]
+    },
+    {
+      "id": "peoria", "name": "Peoria", "lat": 33.5806, "lng": -112.2374,
+      "summary": "Peoria is a growing northwest Valley city with Lake Pleasant Regional Park for boating, fishing, hiking and camping, plus new construction in its northern communities.",
+      "facts": [["Median home price", "About $540,000"], ["Days on market", "About 51"], ["Schools", "Peoria Unified (rated B, 44 schools); Deer Valley Unified in far north Peoria 85383 (rated A)"], ["Commute", "Loop 101; about 30 minutes to Sky Harbor"]],
+      "market": "North Peoria (85383) is the most active new-construction area. District lines split the city, so confirm schools by exact address.",
+      "neighborhoods": [
+        ["Vistancia", "A large master-planned community with new construction, golf and mountain-view lots."],
+        ["Westbrook Village and Sun City Festival", "Age-restricted 55+ communities with low-maintenance homes and resort-style amenities."],
+        ["Lake Pleasant area", "Boating, fishing and hiking close to home."]
+      ],
+      "why": [["Outdoors", "Lake Pleasant, golf, parks"], ["Entertainment", "P83 district, Arrowhead Towne Center, Arizona Broadway Theatre"], ["Commute", "Loop 101 access"]]
+    },
+    {
+      "id": "surprise", "name": "Surprise", "lat": 33.6292, "lng": -112.3680,
+      "summary": "Surprise is a fast-growing West Valley city with newer homes, planned communities, spring training baseball and prices well below Scottsdale and central Phoenix.",
+      "facts": [["Median home price", "Mid $400,000s to mid $500,000s"], ["Days on market", "Commonly 35 to 65 when priced right"], ["New construction", "Active across several price points"], ["Freeways", "Loop 303, US-60"]],
+      "market": "Steady relocation from higher-cost states supports demand, and new construction keeps adding supply.",
+      "neighborhoods": [
+        ["Marley Park", "A master-planned community known for its parks and events."],
+        ["Sun City Grand, Arizona Traditions, The Grand", "Age-restricted 55+ communities with golf, fitness centers and clubs."],
+        ["Sterling Grove", "Gated, golf-oriented community with newer homes."],
+        ["Asante", "Newer community on the city's north edge with modern desert architecture, energy-efficient homes, trails and mountain views."]
+      ],
+      "why": [["Price", "Lower entry point than Scottsdale or central Phoenix"], ["New homes", "Steady new-build pipeline"], ["Recreation", "Spring training, parks"]]
+    },
+    {
+      "id": "phoenix", "name": "Phoenix", "lat": 33.4484, "lng": -112.0740,
+      "summary": "Phoenix is the Valley's anchor city and works as dozens of markets. It is organized into 15 urban villages and served by more than 30 school districts, so verify schools by exact address.",
+      "facts": [["Arcadia median", "About $1.45M"], ["Biltmore median", "About $1.15M"], ["Paradise Valley median", "Above $3.2M (separate town)"], ["Most affordable areas", "West Phoenix, Maryvale, Alhambra"], ["School districts", "30+"]],
+      "market": "Prices swing widely. Desert View, Paradise Valley Village and Camelback East command top dollar, while West Phoenix, Maryvale and Alhambra are among the metro's most affordable entry points.",
+      "groups": [
+        ["Central Phoenix", [["Arcadia", "Citrus trees, historic ranch homes and modern remodels near Camelback Mountain; Phoenix's most sought-after resale area."], ["Biltmore", "High-rise condos and gated estates near Biltmore Fashion Park and the Arizona Biltmore resort."], ["North Central Phoenix", "Restaurants, the Phoenix Art Museum and a mix of urban and suburban streets."], ["Downtown Phoenix", "Light rail and mixed-use growth around Roosevelt Row and the Warehouse District."]]],
+        ["North Phoenix", [["Desert Ridge", "Newer construction near Desert Ridge Marketplace and the JW Marriott."], ["Moon Valley", "Everything from condos to hillside estates, with quick access to Loop 101, I-17 and SR-51."]]],
+        ["South Phoenix", [["Ahwatukee", "Established neighborhoods against South Mountain with hiking access."], ["Laveen", "Fast-growing, with lower prices than closer-in areas."]]],
+        ["West Phoenix", [["Maryvale / Alhambra", "Among the metro's most affordable entry points for first-time buyers and investors."]]]
+      ],
+      "why": [["Selection", "The most housing types and price points in the Valley"], ["Culture", "Museums, pro sports, dining"], ["Jobs", "Growth from employers including TSMC and Intel"], ["Location", "Central to Scottsdale, Tempe and the West Valley"]]
+    }
+  ]
+}

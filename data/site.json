@@ -7,5 +7,20 @@
   "phone": "602-910-3002",
   "email": "",
   "region": "Phoenix, Scottsdale and greater Arizona",
-  "serviceAreas": ["Phoenix", "Scottsdale", "Cave Creek", "Chandler", "Gilbert", "Tempe", "Mesa", "Peoria", "Glendale", "Queen Creek", "Goodyear", "Sedona", "Tucson"]
+  "serviceAreas": [
+    "Phoenix",
+    "Scottsdale",
+    "Cave Creek",
+    "Chandler",
+    "Gilbert",
+    "Tempe",
+    "Mesa",
+    "Peoria",
+    "Glendale",
+    "Surprise",
+    "Queen Creek",
+    "Goodyear",
+    "Sedona",
+    "Tucson"
+  ]
 }

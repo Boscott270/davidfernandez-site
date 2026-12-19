@@ -206,3 +206,29 @@ a.thumb{text-decoration:none}
 .check{font-size:14px;align-items:flex-start}.check input{margin-top:2px;flex:none}
 @media (max-width:420px){.broker small{display:none}}
 .page h2{font-size:28px;margin-top:1.3em}.page .tags{margin-bottom:8px}
+
+/* standardized type and spacing: one body font (Inter), one heading font (Archivo), 1.5em between paragraphs */
+body{font-size:17px;line-height:1.65}
+main p{margin:0 0 1.5em}
+main p:last-child{margin-bottom:0}
+main h2{font-size:clamp(26px,3vw,36px);margin:0 0 .6em}
+main h3{font-size:20px;margin:1.6em 0 .6em}
+main h4{font:600 16px Archivo,sans-serif;margin:1.4em 0 .5em;color:var(--accent)}
+.card p,.person figcaption,.facts dd,.facts dt,.steps span,.cta p,.chips,.toolbar p,.pager,.courtesy,.tags{margin-bottom:0}
+.card .specs{margin:6px 0}.card .courtesy{margin:4px 0}
+
+/* area guide */
+.guide-wrap{max-width:900px}
+.lead-in{font-size:19px;color:#444}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;position:sticky;top:64px;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px}
+.toc a:hover,.toc a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.area{padding:48px 0 8px;border-bottom:1px solid var(--line);scroll-margin-top:130px}
+.area:last-of-type{border-bottom:0}
+.area-facts{margin:0 0 1.5em}
+.hoods{margin:0}
+.hoods dt{font:600 17px Archivo,sans-serif;margin-top:1.1em}
+.hoods dd{margin:4px 0 0;color:#3a3a3a}
+.why{padding-left:20px;margin:0 0 1.5em}.why li{margin-bottom:8px}
+.area-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:1.5em}
+@media (max-width:760px){.toc{position:static}}
