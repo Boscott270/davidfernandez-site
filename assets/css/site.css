@@ -243,7 +243,20 @@ main h4{font:600 16px Archivo,sans-serif;margin:1.4em 0 .5em;color:var(--accent)
 .buyers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .buyer{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:18px}.buyer h3{margin-top:0}.buyer p{margin:0 0 1em}
 .data{width:100%;border-collapse:collapse;margin:0 0 1em}.data th,.data td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
-.data.bars td:last-child{width:50%}.bar{display:block;height:14px;border-radius:7px;background:var(--accent)}
-.data.bars tr:not(:first-child) .bar{background:#6b6b6b}
+.data.bars td:last-child{width:50%}.meter{display:block;height:14px;border-radius:7px;background:var(--accent)}
+.data.bars tr:not(:first-child) .meter{background:#6b6b6b}
 .crumbs.wrap{padding-top:16px;font-size:15px}
 .mini div:nth-child(3){grid-column:1/-1}
+.toc.city-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.toc.city-chips a{justify-content:center}
+@media (max-width:760px){.toc.city-chips{grid-template-columns:repeat(3,1fr)}}
+/* reviews */
+.review-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin:0 0 28px}.review-head p{margin:0}
+.score{font:800 56px/1 Archivo,sans-serif}.stars{color:#a35f00;font-size:20px;letter-spacing:2px}
+.review-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto!important}
+.reviews{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.review{border:1px solid var(--line);border-radius:12px;padding:16px 18px}.review p{margin:0 0 .6em}.review .who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+/* header: switch to the Menu button before 10 links wrap */
+.top nav a{white-space:nowrap}
+@media (max-width:1180px){.top nav a{padding:10px 9px;font-size:15px}}
+@media (max-width:1040px){.menu{display:inline-flex}.top nav{display:none;width:100%;flex-direction:column;padding-bottom:10px}.top nav.open{display:flex}}

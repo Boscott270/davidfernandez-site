@@ -12,8 +12,8 @@ BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
 
-V = 9  # bump to bust browser caches after CSS/JS changes
-NAV = [("area-guide", "Area Guide"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("contact", "Contact")]
+V = 10  # bump to bust browser caches after CSS/JS changes
+NAV = [("area-guide", "Area Guide"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("reviews", "Reviews"), ("contact", "Contact")]
 ARMLS = "Listing information source: Arizona Regional Multiple Listing Service (ARMLS). All information should be verified by the recipient and none is guaranteed as accurate by ARMLS."
 
 def header(p, active):
@@ -184,7 +184,7 @@ def render_areas():
         # ---- city page: Needs, Outcomes, Solutions, Evidence ----
         hoods = nb(a["neighborhoods"]) if a.get("neighborhoods") else "".join(f"<h4>{e(g)}</h4>{nb(rows)}" for g, rows in a["groups"])
         vmax = max(st["violent_2024"], B["az_violent"], B["us_violent"]); pmax = max(st["property_2024"], B["az_property"])
-        bar = lambda label, v, m, unit="": f'<tr><th scope="row">{e(label)}</th><td>{v:,}{unit}</td><td aria-hidden="true"><span class="bar" style="width:{pct(v, m)}%"></span></td></tr>'
+        bar = lambda label, v, m, unit="": f'<tr><th scope="row">{e(label)}</th><td>{v:,}{unit}</td><td aria-hidden="true"><span class="meter" style="width:{pct(v, m)}%"></span></td></tr>'
         faqs = []
         if price: faqs.append((f"What is the median home price in {name}, AZ?", f"{price} as of 2026, based on the Dave Fernandez Team's area research. Prices vary by neighborhood and zip code."))
         if sch: faqs.append((f"Which schools serve {name}, AZ?", f"{sch}. Always confirm school assignment by exact address with the district."))
@@ -239,7 +239,7 @@ def render_areas():
     body = f"""<section class="band guide" id="top-guide">
   <div class="wrap guide-wrap">
     <p class="lead-in">{e(A['intro'])}</p>
-    <nav class="toc" aria-label="City guides">{toc}</nav>
+    <nav class="toc city-chips" aria-label="City guides">{toc}</nav>
     <div class="city-cards">{''.join(cards)}</div>
     <section class="area" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Area guide questions</h2><div class="faq">{''.join(f"<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>" for q, ans in hub_faqs)}</div></section>
     <p class="small">Updated {A['updated']}. Population: <a href="{S['population']['url']}">{e(S['population']['label'])}</a>. Prices: {e(S['market']['label'])}.</p>
@@ -253,6 +253,17 @@ def render_areas():
     ]
     llms = "\n## Area guides\n" + "".join(f"- [{a['name']}, AZ]({BASE}/areas/{a['id']}.html): {a['summary']} Population {a['stats']['pop2024']:,} (2024 est., +{a['stats']['growth_pct']}% since 2020). 2024 FBI rates per 100k: violent {a['stats']['violent_2024']}, property {a['stats']['property_2024']:,}.\n" for a in A["areas"])
     return body, lds, llms, city_urls
+
+def render_reviews():
+    R = json.loads((ROOT / "data/reviews.json").read_text())
+    star = lambda n: f'<span class="stars" role="img" aria-label="{n} out of 5 stars">' + "★" * n + "☆" * (5 - n) + "</span>"
+    cards = "".join(f"""<li class="review"><p class="who"><strong>{e(r['name'])}</strong> {star(r['stars'])}</p><p>{e(r['summary']) if r['summary'] else '<em>Rated 5 stars on Google (rating only, no written review).</em>'}</p><p class="small">Google review, {r['year']}</p></li>""" for r in R["reviews"])
+    return f"""<section class="band"><div class="wrap">
+  <div class="review-head"><p class="score">{R['rating']:.1f}</p><div>{star(round(R['rating']))}<p><strong>{R['count']} Google reviews</strong> for {e(R['place'])}</p></div>
+  <p class="review-ctas"><a class="btn" href="{R['url']}" rel="noopener">Read all reviews on Google</a> <a class="btn ghost-btn" href="{R['url']}" rel="noopener">Leave a review</a></p></div>
+  <ul class="reviews">{cards}</ul>
+  <p class="small">Reviewer names, star ratings and years as shown on the DeLex Realty, Dave Fernandez Google Business Profile, checked {R['checked']}. Each summary is a short description of the review written by the team, not the reviewer's own words. Read every review in full on <a href="{R['url']}" rel="noopener">Google</a>.</p>
+</div></section>"""
 
 def shell(p, active, title, desc, url, lds, h1, body, hero=None, scripts="", leaflet=False, geo=("Scottsdale", 33.6403, -111.8695)):
     hero = hero or f"""<section class="page-hero"><div class="wrap"><a href="{p}index.html"><img class="team-logo small" src="{p}assets/img/dave-fernandez-team-logo.jpg" alt="Dave Fernandez Team at DeLex Realty, home" width="1200" height="347"></a><h1>{e(h1)}</h1></div></section>"""
@@ -297,6 +308,7 @@ for src in sorted((ROOT / "src/pages").glob("*.html")):
         area_body, area_lds, area_llms, area_urls = render_areas()
         body = body.replace("<!--AREAS-->", area_body); lds += area_lds
         with open(ROOT / "llms.txt", "a") as fh: fh.write(area_llms)
+    if meta.get("reviews"): body = body.replace("<!--REVIEWS-->", render_reviews())
     if meta.get("faq"):
         qa = re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body)
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in qa]})
