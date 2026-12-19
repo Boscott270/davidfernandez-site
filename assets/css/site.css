@@ -274,3 +274,12 @@ main h4{font:600 16px Archivo,sans-serif;margin:1.4em 0 .5em;color:var(--accent)
 .person a.name-link{color:var(--ink)}
 /* city chips: Surprise moves under Mesa, middle slot of row 2 stays open (Bo) */
 @media (min-width:761px){.toc.city-chips a:nth-child(8){grid-row:2;grid-column:4}.toc.city-chips a:nth-child(9){grid-row:2;grid-column:5}}
+/* agent pages: photo | about | message */
+.agent3{display:grid;grid-template-columns:minmax(260px,320px) 1fr 1fr;gap:32px;align-items:start}
+.agent3 h2{margin-top:0;font-size:28px}
+.agent3 .agent-photo{max-width:none}
+.agent3 .d-actions{margin-top:14px;gap:8px}.agent3 .d-actions .btn{padding:10px 16px}
+.agent-form .contact{margin:0}
+@media (max-width:1100px){.agent3{grid-template-columns:minmax(240px,300px) 1fr}.agent-form{grid-column:1/-1}}
+@media (max-width:700px){.agent3{grid-template-columns:1fr}}
+.agent3 .d-actions{display:grid;grid-template-columns:1fr;gap:8px}.agent3 .d-actions .btn{width:100%}

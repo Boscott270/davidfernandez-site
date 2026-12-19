@@ -12,7 +12,7 @@ BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
 
-V = 15  # bump to bust browser caches after CSS/JS changes
+V = 17  # bump to bust browser caches after CSS/JS changes
 NAV = [("area-guide", "Area Guide"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("reviews", "Reviews"), ("contact", "Contact")]
 ARMLS = "Listing information source: Arizona Regional Multiple Listing Service (ARMLS). All information should be verified by the recipient and none is guaranteed as accurate by ARMLS."
 
@@ -275,15 +275,21 @@ def render_reviews():
 </div></section>"""
 
 PEOPLE = [
-    {"slug": "dave-fernandez", "name": "Dave Fernandez", "short": "Dave", "img": "dave-fernandez.jpg", "title": "REALTOR®, DeLex Realty",
+    {"slug": "dave-fernandez", "name": "Dave Fernandez", "short": "Dave", "img": "dave-fernandez.jpg", "title": "Associate Broker · Team Leader · Property Management · DeLex Leadership Council",
      "tel": "+16024697300", "phone": "602.469.7300", "email": "dave@davefernandez.net", "license": "",
-     "bio": ["Dave Fernandez leads the Dave Fernandez Team at DeLex Realty in Scottsdale. He helps clients buy and sell homes, land and investment property across the Phoenix area, and the team also manages rental property.",
-             "Clients often mention his market knowledge, his eye for construction and repair issues during showings, and how he handles negotiation and closing details for buyers and sellers, including clients moving from out of state."],
+     "bio": ["With more than three decades of experience in Arizona real estate, Dave has established himself as a trusted advisor to buyers, sellers and investors across the Valley. Since 1991, he has helped clients secure standout homes and high-performing investment properties through deep market knowledge, strong negotiation skills and a commitment to exceptional service.",
+             "Born and raised in the Valley, Dave has watched it grow and change firsthand. His background includes leading joint ventures, managing successful condo conversion projects and developing strategic partnerships in the residential and multi-family sectors. Having taken part in nearly a thousand transactions across single-family, townhome and multi-family properties, he brings the experience clients rely on when making major real estate decisions.",
+             "Dave holds a broker's license and is an active member of the National Association of REALTORS®, the Arizona Association of REALTORS® and the Phoenix Association of REALTORS®. He also serves on the DeLex Realty Leadership Council.",
+             "What sets him apart is his dedication to long-term client relationships. His service doesn't end at the closing table; many clients return and refer others because of the ongoing support, communication and guidance he provides.",
+             "Dave enjoys the outdoors with his wife Maria throughout the West and Europe. He likes traveling, fishing, hiking, golfing and time on the court, where he was a top racquetball player for many years.",
+             "Dave believes every client deserves honest guidance, clear communication and full transparency throughout the process. That's why his approach is simple: “Helping You Buy & Sell Your Home as If It Were His Home.”"],
      "match": lambda t: "Dave" in t or "David" in t},
-    {"slug": "jamie-mahalek", "name": "Jamie Jo Mahalek", "short": "Jamie", "img": "jamie-mahalek.jpg", "title": "REALTOR®, DeLex Realty", "license": "AZDRE #SA659532000",
+    {"slug": "jamie-mahalek", "name": "Jamie Jo Mahalek", "short": "Jamie", "img": "jamie-mahalek.jpg", "title": "REALTOR® · Admin & Marketing Manager · DeLex Realty", "license": "AZDRE #SA659532000",
      "tel": "+16239102418", "phone": "623-910-2418", "email": "JamieJoMahalek@gmail.com",
-     "bio": ["Jamie Jo Mahalek is a REALTOR® with DeLex Realty (AZDRE #SA659532000) and works alongside Dave Fernandez on the Dave Fernandez Team in Scottsdale.",
-             "Jamie keeps transactions on track from first showing to closing, and clients regularly mention her responsiveness and support through every step."],
+     "bio": ["Jamie Mahalek has been a licensed REALTOR® since 2015 and has worked with the Dave Fernandez Team since 2017. She builds her business on honesty, communication and a genuine passion for helping people, taking the time to understand each client's goals and working tirelessly to make buying or selling as smooth as possible.",
+             "Jamie was born and raised in the Valley and has called Arizona home her entire life. Growing up in the West Valley and living in the East Valley for more than 15 years gives her a true understanding of the neighborhoods and communities across the Phoenix metro. With that experience and local knowledge, Jamie prides herself on being both a trusted guide and a steady advocate for her clients.",
+             "Outside of real estate, Jamie enjoys an active lifestyle. You'll find her working out, spending time with loved ones and her pets, or exploring Arizona's hiking trails.",
+             "Whether you're buying your first home, moving up or selling a property, Jamie combines professional expertise with a personal touch, making the journey not just successful but enjoyable."],
      "match": lambda t: "Jamie" in t},
 ]
 
@@ -293,14 +299,17 @@ def person_page(x):
     url = f"{BASE}/{x['slug']}.html"
     email_html = x["email"].replace("@", "<wbr>@")
     body = f"""<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="contact.html">Contact</a> / <span aria-current="page">{e(x['name'])}</span></nav>
-<section class="band"><div class="wrap two agent">
-  <div>
+<section class="band"><div class="wrap agent3">
+  <div class="agent-card">
     <figure class="person agent-photo"><img src="assets/img/{x['img']}" alt="{e(x['name'])}, REALTOR® with DeLex Realty, headshot" width="500" height="500"><figcaption><strong>{e(x['name'])}</strong><span>{e(x['title'])}{' · ' + e(x['license']) if x['license'] else ''}</span><a href="tel:{x['tel']}">{x['phone']}</a><a href="mailto:{x['email']}">{email_html}</a></figcaption></figure>
     <p class="d-actions"><a class="btn" href="tel:{x['tel']}">Call {e(x['short'])}</a> <a class="btn ghost-btn" href="sms:{x['tel']}">Text {e(x['short'])}</a> <a class="btn ghost-btn" href="mailto:{x['email']}">Email {e(x['short'])}</a></p>
+    <p class="small">DeLex Realty · 10115 E Bell Rd. #105, Scottsdale, AZ 85260</p>
   </div>
-  <div>
+  <div class="agent-about">
     <h2>About {e(x['short'])}</h2>
     {''.join(f'<p>{e(t)}</p>' for t in x['bio'])}
+  </div>
+  <div class="agent-form">
     <h2>Send {e(x['short'])} a message</h2>
     <form id="contact-form" class="contact" data-to="{x['email']}" data-call="{e(x['short'])} at {x['phone']}">
       <label for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name">
