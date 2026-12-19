@@ -12,8 +12,8 @@ BASE = site["url"].rstrip("/")
 e = lambda s: html.escape(str(s if s is not None else ""))
 money = lambda n: f"${n:,.0f}" if n is not None else ""
 
-V = 17  # bump to bust browser caches after CSS/JS changes
-NAV = [("area-guide", "Area Guide"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("reviews", "Reviews"), ("contact", "Contact")]
+V = 19  # bump to bust browser caches after CSS/JS changes
+NAV = [("area-guide", "Area Guide"), ("buyer-help", "Buyer Help"), ("index", "Home"), ("search", "Search"), ("buy", "Buy"), ("sell", "Sell"), ("rentals", "Rentals"), ("about", "About"), ("faq", "FAQ"), ("reviews", "Reviews"), ("contact", "Contact")]
 ARMLS = "Listing information source: Arizona Regional Multiple Listing Service (ARMLS). All information should be verified by the recipient and none is guaranteed as accurate by ARMLS."
 
 def header(p, active):
@@ -265,6 +265,86 @@ def review_items(rs):
 def review_ld(rs):
     return [{"@type": "Review", "author": {"@type": "Person", "name": r["name"]}, "reviewRating": {"@type": "Rating", "ratingValue": r["stars"], "bestRating": 5}, "reviewBody": r["text"]} for r in rs if r["text"]]
 
+def render_guides():
+    """Buyer Help hub (cards + tools) and one page per guide in guides/<slug>.html, from data/buyer-guides.json."""
+    D = json.loads((ROOT / "data/buyer-guides.json").read_text())
+    gdir = ROOT / "guides"; gdir.mkdir(exist_ok=True)
+    for old in gdir.glob("*.html"): old.unlink()
+    note = '<p class="edu-note"><strong>Education, not advice.</strong> This is general information, not legal, tax or financial advice, and program terms change. Talk to a licensed lender or financial professional about your situation. Checked ' + D["checked"] + '.</p>'
+    urls, cards, hub_faqs = [], [], []
+    for g in D["guides"]:
+        url = f"{BASE}/guides/{g['slug']}.html"; urls.append(url)
+        cards.append(f"""<article class="city-card guide-card"><p class="g-icon" aria-hidden="true">{e(g['icon'])}</p><h2><a href="guides/{g['slug']}.html">{e(g['name'])}</a></h2><p>{e(g['summary'])}</p><p><a class="btn" href="guides/{g['slug']}.html">Read the guide</a></p></article>""")
+        hub_faqs.append(g["faqs"][0])
+        faqs = g["faqs"]
+        body = f"""<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../buyer-help.html">Buyer Help</a> / <span aria-current="page">{e(g['name'])}</span></nav>
+<section class="band guide"><div class="wrap guide-wrap">
+  <p class="lead-in">{e(g['summary'])}</p>
+  {note}
+  <nav class="toc" aria-label="On this page"><a href="#who">Who it helps</a><a href="#facts">Key facts</a><a href="#steps">Step by step</a><a href="#questions">Questions</a><a href="#sources">Sources</a></nav>
+  <section class="area" id="who" aria-labelledby="who-h"><h2 id="who-h">Who this helps</h2><ul class="why">{''.join(f'<li>{e(w)}</li>' for w in g['who'])}</ul></section>
+  <section class="area" id="facts" aria-labelledby="facts-h"><h2 id="facts-h">Key facts</h2><dl class="facts area-facts">{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in g['facts'])}</dl></section>
+  <section class="area" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">Step by step</h2><ol class="steps-list">{''.join(f'<li>{e(t)}</li>' for t in g['steps'])}</ol></section>
+  <section class="area" id="questions" aria-labelledby="questions-h"><h2 id="questions-h">Common questions</h2><div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)}</div></section>
+  <section class="area" id="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ul class="sources">{''.join(f'<li><a href="{x["url"]}" rel="noopener">{e(x["label"])}</a></li>' for x in g['sources'])}</ul><p class="small">Checked {D['checked']}.</p></section>
+  <p class="area-cta"><a class="btn" href="../contact.html">Talk with Dave and Jamie</a> <a class="btn ghost-btn" href="../buyer-help.html#tools">Use the calculators</a> <a class="link" href="../buyer-help.html">All buyer guides</a></p>
+</div></section>"""
+        lds = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["summary"], "dateModified": D["checked"], "mainEntityOfPage": url,
+                "author": {"@type": "Organization", "name": "Dave Fernandez Team, DeLex Realty"}, "publisher": {"@type": "Organization", "name": "DeLex Realty"},
+                "citation": [x["url"] for x in g["sources"]]},
+               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+               {"@context": "https://schema.org", "@type": "HowTo", "name": g["h1"], "step": [{"@type": "HowToStep", "position": n + 1, "text": t} for n, t in enumerate(g["steps"])]},
+               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Buyer Help", "item": BASE + "/buyer-help.html"}, {"@type": "ListItem", "position": 3, "name": g["name"]}]}]
+        (gdir / f"{g['slug']}.html").write_text(shell("../", "buyer-help", g["title"], g["summary"][:155], url, lds, g["h1"], body))
+    body = f"""<section class="band guide"><div class="wrap guide-wrap">
+  <p class="lead-in">{e(D['intro'])}</p>
+  <nav class="toc" aria-label="Buyer guides">{''.join(f'<a href="guides/{g["slug"]}.html">{e(g["name"])}</a>' for g in D['guides'])}<a href="#tools">Calculators</a></nav>
+  <div class="city-cards">{''.join(cards)}</div>
+  <section class="area" id="tools" aria-labelledby="tools-h"><h2 id="tools-h">Buyer calculators</h2>
+  <p>Quick estimates to plan with. They run in your browser and nothing is sent anywhere. Your lender's Loan Estimate is the real number.</p>
+  <div class="tools">
+    <form class="tool contact" id="t-pay" aria-labelledby="t-pay-h"><h3 id="t-pay-h">Monthly payment</h3>
+      <label for="p-price">Home price ($)</label><input id="p-price" type="number" min="0" step="1000" value="450000" inputmode="numeric">
+      <label for="p-down">Down payment (%)</label><input id="p-down" type="number" min="0" max="100" step="0.5" value="3.5" inputmode="decimal">
+      <label for="p-rate">Interest rate (%)</label><input id="p-rate" type="number" min="0" max="20" step="0.125" value="6.5" inputmode="decimal">
+      <label for="p-term">Loan term (years)</label><select id="p-term"><option>30</option><option>20</option><option>15</option></select>
+      <label for="p-tax">Property tax per year ($)</label><input id="p-tax" type="number" min="0" step="100" value="2400" inputmode="numeric">
+      <label for="p-ins">Home insurance per year ($)</label><input id="p-ins" type="number" min="0" step="100" value="1800" inputmode="numeric">
+      <label for="p-hoa">HOA per month ($)</label><input id="p-hoa" type="number" min="0" step="10" value="0" inputmode="numeric">
+      <output class="result" for="p-price p-down p-rate p-term p-tax p-ins p-hoa" aria-live="polite" id="p-out"></output>
+      <p class="small">Doesn't include mortgage insurance, which most loans with under 20% down require.</p></form>
+    <form class="tool contact" id="t-cash" aria-labelledby="t-cash-h"><h3 id="t-cash-h">Cash to close</h3>
+      <label for="c-price">Home price ($)</label><input id="c-price" type="number" min="0" step="1000" value="450000" inputmode="numeric">
+      <label for="c-down">Down payment (%)</label><input id="c-down" type="number" min="0" max="100" step="0.5" value="3.5" inputmode="decimal">
+      <label for="c-cc">Closing costs (% of price)</label><input id="c-cc" type="number" min="0" max="10" step="0.25" value="3" inputmode="decimal">
+      <label for="c-dpa">Down payment assistance ($)</label><input id="c-dpa" type="number" min="0" step="500" value="0" inputmode="numeric">
+      <label for="c-sel">Seller credit ($)</label><input id="c-sel" type="number" min="0" step="500" value="0" inputmode="numeric">
+      <output class="result" aria-live="polite" id="c-out"></output></form>
+    <form class="tool contact" id="t-dep" aria-labelledby="t-dep-h"><h3 id="t-dep-h">Large deposit check</h3>
+      <label for="d-inc">Total monthly qualifying income ($)</label><input id="d-inc" type="number" min="0" step="100" value="6000" inputmode="numeric">
+      <output class="result" aria-live="polite" id="d-out"></output>
+      <p class="small">Based on Fannie Mae's definition: a single deposit over 50% of total monthly qualifying income. Other loan types have their own rules. <a href="guides/down-payment-funds.html">Seasoning guide</a></p></form>
+    <form class="tool contact" id="t-find" aria-labelledby="t-find-h"><h3 id="t-find-h">Which guides fit me?</h3>
+      <fieldset><legend class="sr">Check all that apply</legend>
+      <label class="check"><input type="checkbox" name="f" value="va-home-loans"> I'm a veteran, service member or surviving spouse</label>
+      <label class="check"><input type="checkbox" name="f" value="down-payment-assistance"> I need help with the down payment</label>
+      <label class="check"><input type="checkbox" name="f" value="credit"> I want to improve or check my credit</label>
+      <label class="check"><input type="checkbox" name="f" value="land-and-rural"> I want land, acreage or a rural home</label>
+      <label class="check"><input type="checkbox" name="f" value="retirement"> I'm planning for retirement or I'm 62+</label>
+      <label class="check"><input type="checkbox" name="f" value="move-up-buyers"> I own a home and want to move</label>
+      <label class="check"><input type="checkbox" name="f" value="home-equity-and-wealth"> I want to build equity or buy a rental</label>
+      <label class="check"><input type="checkbox" name="f" value="down-payment-funds"> I'm saving or getting a gift for my down payment</label></fieldset>
+      <output class="result" aria-live="polite" id="f-out"></output></form>
+  </div></section>
+  <section class="area" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Buyer questions</h2><div class="faq">{''.join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in hub_faqs)}</div></section>
+  {note}
+</div></section>"""
+    lds = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Arizona home buyer guides", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": urls[n], "name": g["name"]} for n, g in enumerate(D["guides"])]},
+           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in hub_faqs]},
+           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "Buyer Help"}]}]
+    llms = "\n## Buyer guides\n" + "".join(f"- [{g['name']}]({BASE}/guides/{g['slug']}.html): {g['summary']}\n" for g in D["guides"])
+    return body, lds, llms, urls
+
 def render_reviews():
     R = REVIEWS
     return f"""<section class="band"><div class="wrap">
@@ -380,6 +460,10 @@ for src in sorted((ROOT / "src/pages").glob("*.html")):
         area_body, area_lds, area_llms, area_urls = render_areas()
         body = body.replace("<!--AREAS-->", area_body); lds += area_lds
         with open(ROOT / "llms.txt", "a") as fh: fh.write(area_llms)
+    if meta.get("guides"):
+        g_body, g_lds, g_llms, g_urls = render_guides()
+        body = body.replace("<!--GUIDES-->", g_body); lds += g_lds; area_urls += g_urls
+        with open(ROOT / "llms.txt", "a") as fh: fh.write(g_llms)
     if meta.get("reviews"):
         body = body.replace("<!--REVIEWS-->", render_reviews())
         lds.append({"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Dave Fernandez Team, DeLex Realty", "url": BASE + "/", "telephone": "+1-602-469-7300", "review": review_ld(REVIEWS["reviews"])})
