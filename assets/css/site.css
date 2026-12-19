@@ -260,3 +260,4 @@ main h4{font:600 16px Archivo,sans-serif;margin:1.4em 0 .5em;color:var(--accent)
 .top nav a{white-space:nowrap}
 @media (max-width:1180px){.top nav a{padding:10px 9px;font-size:15px}}
 @media (max-width:1040px){.menu{display:inline-flex}.top nav{display:none;width:100%;flex-direction:column;padding-bottom:10px}.top nav.open{display:flex}}
+@media (max-width:1040px){.top nav a.pill{align-self:flex-start;margin-top:6px}}
